@@ -179,7 +179,7 @@
           Оберіть проєкт, який вам близький
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="proj_desc">
-          Усі роботи волонтери виконують безоплатно — кошти потрібні лише на матеріали, дрова, транспорт і продуктову допомогу. Гортайте картки, щоб обрати конкретну потребу (загальний бюджет на 2027 рік: <strong>226 050 грн / ~$5 023</strong>).
+          Усі роботи волонтери виконують безоплатно — кошти потрібні лише на матеріали, обладнання, дрова, транспорт і продуктову допомогу. Гортайте картки за пріоритетом, щоб обрати конкретну потребу (загальний бюджет на 2027 рік: <strong>236 050 грн / ~$5 246</strong>).
         </p>
       </div>
 
@@ -201,7 +201,7 @@
         <div id="projectCardContainer" class="relative z-10 bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-xl card-flip-anim">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-stone-100">
             <span id="cardCategoryBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold">
-              Облаштування Дому молитви
+              Облаштування та господарські потреби Дому молитви
             </span>
             <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-500">
               <span data-i18n="card_label">Картка</span>
@@ -209,13 +209,13 @@
             </div>
           </div>
 
-          <div class="min-h-[190px] flex flex-col justify-between">
+          <div class="min-h-[210px] flex flex-col justify-between">
             <div>
               <h3 id="cardTitle" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 leading-snug">
-                Подовжений металевий навіс над головним ґанком
+                Заміна аварійного ввідного проводу СІП від стовпа
               </h3>
               <p id="cardDesc" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                Демонтаж старого козирка та монтаж надійного навісу (~2,2 × 2,2 м) над усіма 4 сходинками, щоб літні люди не підсковзнулися під час дощу, снігу чи ожеледі.
+                Закупівля 30 м проводу СІП-4 2×16 (на проліт 25 м із запасом для однофазного вводу 220 В) та лінійної арматури до ввідного щитка для підключення фахівцями ДТЕК.
               </p>
             </div>
 
@@ -223,8 +223,8 @@
               <div>
                 <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold" data-i18n="card_budget_label">Потрібно на матеріали / витрати</div>
                 <div class="text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">
-                  <span id="cardUah">7 000 грн</span>
-                  <span id="cardUsd" class="text-base font-normal text-slate-500 ml-1">(~$155)</span>
+                  <span id="cardUah">2 350 грн</span>
+                  <span id="cardUsd" class="text-base font-normal text-slate-500 ml-1">(~$52)</span>
                 </div>
               </div>
 
@@ -418,95 +418,21 @@
     let currentFilter = 'all';
     let currentCardIndex = 0;
 
+    // Порядок суворо за пріоритетом у кошторисі на 2027 рік (12 потреб Дому молитви + 2 операційні витрати на II півріччя)
     const projectsData = [
       {
         category: 'house',
-        uah: '7 000 грн',
-        usd: '(~$155)',
+        uah: '2 350 грн',
+        usd: '(~$52)',
         uk: {
-          badge: 'Облаштування Дому молитви',
-          title: 'Подовжений металевий навіс над головним ґанком',
-          desc: 'Демонтаж старого козирка та монтаж надійного навісу (~2,2 × 2,2 м) над усіма 4 сходинками для захисту літніх людей від снігу, дощу й ожеледі.'
+          badge: 'Пріоритет №1 · Дім молитви',
+          title: 'Заміна аварійного ввідного проводу СІП від стовпа',
+          desc: 'Закупівля 30 м проводу СІП-4 2×16 (на проліт 25 м із запасом для однофазного вводу 220 В) та лінійної арматури до ввідного щитка для підключення фахівцями ДТЕК.'
         },
         en: {
-          badge: 'Prayer House Renovation',
-          title: 'Extended metal canopy over the main porch',
-          desc: 'Dismantling the old awning and installing a sturdy metal canopy (~2.2 × 2.2 m) covering all 4 steps to protect elderly visitors from snow, rain, and ice.'
-        }
-      },
-      {
-        category: 'house',
-        uah: '17 400 грн',
-        usd: '(~$387)',
-        uk: {
-          badge: 'Облаштування Дому молитви',
-          title: 'Підшивка звисів даху (софіти), водостоки та водовідведення',
-          desc: 'Монтаж вентильованих ПВХ-софітів по периметру покрівлі (~42 м.п.), водостічної системи (ринви 24 м, 4 стояки) та 4 поверхневих лотків для захисту фундаменту від вологи.'
-        },
-        en: {
-          badge: 'Prayer House Renovation',
-          title: 'Roof eaves soffits, rain gutters & surface drainage',
-          desc: 'Installing ventilated PVC soffits around the roof perimeter (~42 m), rain gutters (24 m, 4 downspouts), and 4 surface drainage channels to protect the foundation.'
-        }
-      },
-      {
-        category: 'house',
-        uah: '16 000 грн',
-        usd: '(~$356)',
-        uk: {
-          badge: 'Облаштування Дому молитви',
-          title: 'Утеплений вуличний туалет «спина до спини» з обігрівом',
-          desc: 'Компактна утеплена споруда на 2 окремі входи (чоловіче та жіноче відділення), вентиляція, освітлення, дифавтомат та безпечний обігрівач для холодної пори року.'
-        },
-        en: {
-          badge: 'Prayer House Renovation',
-          title: 'Insulated heated outdoor restroom (2 separate stalls)',
-          desc: 'Compact insulated structure with separate men’s and women’s entrances, ventilation, lighting, safety breaker, and a heater for winter comfort.'
-        }
-      },
-      {
-        category: 'house',
-        uah: '14 000 грн',
-        usd: '(~$311)',
-        uk: {
-          badge: 'Облаштування Дому молитви',
-          title: 'Закупівля дров для опалення (4 м³)',
-          desc: '4 складометри колотих дров твердих порід (дуб, граб, береза) із доставкою, щоб у Домі молитви було тепло під час зимових богослужінь.'
-        },
-        en: {
-          badge: 'Prayer House Renovation',
-          title: 'Firewood supply for winter heating (4 m³)',
-          desc: '4 stacked cubic meters of split hardwood (oak, hornbeam, birch) delivered to keep the Prayer House warm during winter gatherings.'
-        }
-      },
-      {
-        category: 'house',
-        uah: '12 800 грн',
-        usd: '(~$284)',
-        uk: {
-          badge: 'Облаштування Дому молитви',
-          title: 'Заміна 2 стандартних дверей та 1 складані двері-гармошка',
-          desc: 'Заміна двох зношених дверних блоків і встановлення глухих дверей-гармошки між залою та кухнею для збереження тепла в залі.'
-        },
-        en: {
-          badge: 'Prayer House Renovation',
-          title: 'Replacement of 2 standard doors & 1 folding kitchen door',
-          desc: 'Replacing two worn-out doors and installing a solid folding partition door between the sanctuary and kitchen to retain heat.'
-        }
-      },
-      {
-        category: 'house',
-        uah: '10 500 грн',
-        usd: '(~$233)',
-        uk: {
-          badge: 'Облаштування Дому молитви',
-          title: 'Складна 3-секційна алюмінієва драбина (~8,5–9 м)',
-          desc: 'Необхідна волонтерам для монтажу підшивки даху й водостоків, обслуговування фронтонів та безпечного чищення димоходу.'
-        },
-        en: {
-          badge: 'Prayer House Renovation',
-          title: '3-section folding aluminum ladder (~8.5–9 m)',
-          desc: 'Essential for volunteers to install roof soffits and gutters, maintain gables, and safely clean the chimney.'
+          badge: 'Priority #1 · Prayer House',
+          title: 'Replacement of emergency power service drop cable (SIP)',
+          desc: 'Purchase of 30 m of SIP-4 2×16 cable (for a 25 m span with slack for a single-phase 220 V feed) and line hardware to the main panel for connection by DTEK technicians.'
         }
       },
       {
@@ -514,29 +440,74 @@
         uah: '10 000 грн',
         usd: '(~$222)',
         uk: {
-          badge: 'Облаштування Дому молитви',
-          title: 'Заміна зовнішнього димоходу («сендвіч»)',
-          desc: 'Встановлення нового утепленого нержавіючого димоходу (~4,5–5 м) із ревізією та конденсатовідвідником замість старої труби.'
+          badge: 'Пріоритет №2 · Дім молитви',
+          title: 'Заміна зовнішнього димоходу',
+          desc: 'Встановлення утепленого нержавіючого димоходу («сендвіч», ~4,5–5 м від виходу зі стіни до висоти ~6,2 м) із ревізією та конденсатовідвідником замість старої труби.'
         },
         en: {
-          badge: 'Prayer House Renovation',
-          title: 'Insulated stainless steel chimney replacement',
-          desc: 'Installing a new insulated double-wall stainless steel chimney (~4.5–5 m) with cleanout tee and condensate drain.'
+          badge: 'Priority #2 · Prayer House',
+          title: 'Replacement of exterior chimney',
+          desc: 'Installation of an insulated double-wall stainless steel chimney (~4.5–5 m from wall exit to ~6.2 m height) with inspection tee and condensate drain instead of the old pipe.'
         }
       },
       {
         category: 'house',
-        uah: '8 000 грн',
-        usd: '(~$178)',
+        uah: '14 000 грн',
+        usd: '(~$311)',
         uk: {
-          badge: 'Облаштування Дому молитви',
-          title: 'Чохли на 40 стільців у залу зібрань',
-          desc: 'Пошиття або закупівля 40 м’яких знімних чохлів на жорсткі фанерні стільці, щоб літнім парафіянам було зручно сидіти під час служіння.'
+          badge: 'Пріоритет №3 · Дім молитви',
+          title: 'Закупівля дров для опалення (4 м³)',
+          desc: '4 складометри колотих дров твердих порід (дуб, граб, береза) із доставкою для опалення приміщення в холодну пору року.'
         },
         en: {
-          badge: 'Prayer House Renovation',
-          title: '40 padded seat covers for hall chairs',
-          desc: '40 soft removable padded covers for rigid plywood chairs so elderly attendees can sit comfortably throughout the service.'
+          badge: 'Priority #3 · Prayer House',
+          title: 'Firewood supply for heating (4 m³)',
+          desc: '4 stacked cubic meters of split hardwood (oak, hornbeam, birch) delivered to heat the building during cold weather.'
+        }
+      },
+      {
+        category: 'house',
+        uah: '17 400 грн',
+        usd: '(~$387)',
+        uk: {
+          badge: 'Пріоритет №4 · Дім молитви',
+          title: 'Підшивка звисів даху (софіти), водостоки та водовідведення',
+          desc: 'Монтаж вентильованих ПВХ-софітів по периметру покрівлі (~42 м.п.), водостічної системи (ринви 24 м, 4 стояки) та 4 поверхневих лотків для відведення води від фундаменту.'
+        },
+        en: {
+          badge: 'Priority #4 · Prayer House',
+          title: 'Roof eaves soffits, gutters & surface drainage',
+          desc: 'Installation of ventilated PVC soffits around the roof perimeter (~42 m), rainwater system (24 m gutters, 4 downspouts), and 4 surface drainage channels to direct water away from the foundation.'
+        }
+      },
+      {
+        category: 'house',
+        uah: '7 000 грн',
+        usd: '(~$156)',
+        uk: {
+          badge: 'Пріоритет №5 · Дім молитви',
+          title: 'Подовжений металевий навіс над головним ґанком',
+          desc: 'Демонтаж старого козирка та монтаж навісу (~2,2 × 2,2 м) над усіма 4 сходинками для захисту від снігу й ожеледі.'
+        },
+        en: {
+          badge: 'Priority #5 · Prayer House',
+          title: 'Extended metal canopy over the main porch',
+          desc: 'Dismantling the old awning and installing a canopy (~2.2 × 2.2 m) over all 4 steps to protect against snow and ice.'
+        }
+      },
+      {
+        category: 'house',
+        uah: '10 500 грн',
+        usd: '(~$233)',
+        uk: {
+          badge: 'Пріоритет №6 · Дім молитви',
+          title: 'Складна 3-секційна алюмінієва драбина (~8,5–9 м)',
+          desc: 'Для монтажу софітів і водостоків, обслуговування фронтонів та чищення димоходу.'
+        },
+        en: {
+          badge: 'Priority #6 · Prayer House',
+          title: 'Folding 3-section aluminum ladder (~8.5–9 m)',
+          desc: 'For installing soffits and gutters, maintaining gables, and cleaning the chimney.'
         }
       },
       {
@@ -544,29 +515,44 @@
         uah: '5 500 грн',
         usd: '(~$122)',
         uk: {
-          badge: 'Облаштування Дому молитви',
+          badge: 'Пріоритет №7 · Дім молитви',
           title: 'Зовнішнє оформлення 11 вікон',
-          desc: 'Монтаж металевих віконних відливів (~14 м.п.), утеплення та герметизація зовнішніх укосів (~44 м.п.) для захисту від протягів і вологи.'
+          desc: 'Монтаж металевих відливів (~14 м.п.) та утеплення й герметизація зовнішніх укосів (~44 м.п.).'
         },
         en: {
-          badge: 'Prayer House Renovation',
-          title: 'Exterior trim & sills for 11 windows',
-          desc: 'Installing metal window sills (~14 m) and insulating/sealing exterior window reveals (~44 m) to prevent drafts and moisture.'
+          badge: 'Priority #7 · Prayer House',
+          title: 'Exterior finishing of 11 windows',
+          desc: 'Installation of metal window sills (~14 m) and insulation plus sealing of exterior window reveals (~44 m).'
         }
       },
       {
         category: 'house',
-        uah: '3 500 грн',
-        usd: '(~$78)',
+        uah: '12 800 грн',
+        usd: '(~$284)',
         uk: {
-          badge: 'Облаштування Дому молитви',
-          title: 'Внутрішнє фарбування 6 дверей з укосами',
-          desc: 'Шліфування, ґрунтування та оновлення 6 міжкімнатних дверей безпечною акриловою емаллю без запаху на водній основі.'
+          badge: 'Пріоритет №8 · Дім молитви',
+          title: 'Заміна 2 стандартних дверей та 1 складані двері-гармошка',
+          desc: 'Заміна двох зношених блоків і встановлення глухих дверей-гармошки між залою та кухнею для візуального зонування та збереження тепла.'
         },
         en: {
-          badge: 'Prayer House Renovation',
-          title: 'Interior painting of 6 doors & frames',
-          desc: 'Sanding, priming, and refreshing 6 interior doors with odorless, water-based acrylic enamel.'
+          badge: 'Priority #8 · Prayer House',
+          title: 'Replacement of 2 standard doors & 1 folding door',
+          desc: 'Replacing two worn door units and installing a solid folding door between the hall and kitchen for visual zoning and heat retention.'
+        }
+      },
+      {
+        category: 'house',
+        uah: '16 000 грн',
+        usd: '(~$356)',
+        uk: {
+          badge: 'Пріоритет №9 · Дім молитви',
+          title: 'Утеплений вуличний туалет «спина до спини» з обігрівом',
+          desc: 'Компактна споруда (~1,3–1,4 × 2,1–2,3 м) над наявною ямою на 2 протилежні входи (чоловіче відділення з настінним пісуаром, жіноче — цегляний поміст прямого падіння з теплим сидінням), вентиляція Ø110 мм, світло, дифавтомат та обігрівач.'
+        },
+        en: {
+          badge: 'Priority #9 · Prayer House',
+          title: 'Insulated heated back-to-back outdoor restroom',
+          desc: 'Compact structure (~1.3–1.4 × 2.1–2.3 m) over the existing pit with 2 opposite entrances (men’s stall with wall urinal; women’s — brick direct-drop platform with warm seat), Ø110 mm ventilation, lighting, RCBO breaker, and heater.'
         }
       },
       {
@@ -574,29 +560,44 @@
         uah: '2 600 грн',
         usd: '(~$58)',
         uk: {
-          badge: 'Облаштування Дому молитви',
+          badge: 'Пріоритет №10 · Дім молитви',
           title: 'Наливний дачний рукомийник «Мойдодир»',
-          desc: 'Автономний умивальник із тумбою, нержавіючою мийкою, бачком із краном, дзеркалом та зливом для кухні Дому молитви.'
+          desc: 'Автономний умивальник із тумбою, нержавіючою мийкою, бачком із краном, дзеркалом та зливом для кухні.'
         },
         en: {
-          badge: 'Prayer House Renovation',
-          title: 'Autonomous kitchen washbasin unit',
-          desc: 'Self-contained washbasin cabinet with stainless sink, water tank with tap, mirror, and drain for the Prayer House kitchen.'
+          badge: 'Priority #10 · Prayer House',
+          title: 'Gravity-fed washbasin unit (“Moidodyr”)',
+          desc: 'Self-contained washbasin with cabinet, stainless steel sink, water tank with tap, mirror, and drain for the kitchen.'
         }
       },
       {
         category: 'house',
-        uah: '2 350 грн',
-        usd: '(~$52)',
+        uah: '18 000 грн',
+        usd: '(~$400)',
         uk: {
-          badge: 'Облаштування Дому молитви',
-          title: 'Заміна аварійного ввідного проводу СІП від стовпа',
-          desc: 'Закупівля 30 м проводу СІП-4 2×16 (на проліт 25 м із запасом) та арматури до ввідного щитка для безпечного підключення фахівцями ДТЕК.'
+          badge: 'Пріоритет №11 · Дім молитви',
+          title: 'Утеплені чохли на 40 стільців у залу зібрань',
+          desc: 'Пошиття або закупівля 40 м’яких знімних чохлів із поролоновою/синтепоновою підкладкою (по 450 грн/шт.) на жорсткі фанерні стільці типу ISO для комфорту літніх людей у холодну пору року.'
         },
         en: {
-          badge: 'Prayer House Renovation',
-          title: 'Replacement of power service drop cable (SIP)',
-          desc: '30 m of insulated SIP-4 2×16 power cable and mounting hardware for safe reconnection from the utility pole by energy technicians.'
+          badge: 'Priority #11 · Prayer House',
+          title: 'Insulated covers for 40 chairs in the assembly hall',
+          desc: 'Sewing or purchasing 40 soft removable covers with foam/sintepon padding (450 UAH each) for rigid ISO-style plywood chairs to keep elderly attendees comfortable in cold weather.'
+        }
+      },
+      {
+        category: 'house',
+        uah: '3 500 грн',
+        usd: '(~$78)',
+        uk: {
+          badge: 'Пріоритет №12 · Дім молитви',
+          title: 'Внутрішнє фарбування 6 дверей з укосами',
+          desc: 'Шліфування, ґрунтування та фарбування безпечною акриловою емаллю без запаху на водній основі.'
+        },
+        en: {
+          badge: 'Priority #12 · Prayer House',
+          title: 'Interior painting of 6 doors with reveals',
+          desc: 'Sanding, priming, and painting with safe, odorless water-based acrylic enamel.'
         }
       },
       {
@@ -604,14 +605,14 @@
         uah: '33 600 грн',
         usd: '(~$747)',
         uk: {
-          badge: 'Виїзди та допомога людям · II півріччя 2027',
-          title: 'Паливо та підвіз людей із сусідніх сіл (12 виїздів)',
-          desc: 'Регулярні поїздки команди та організований підвіз віруючих і літніх мешканців із сіл Олізарівка та Кропивня на недільні богослужіння у II півріччі 2027 року.'
+          badge: 'Операційні витрати · II півріччя 2027',
+          title: 'Паливо та транспорт (12 виїздів)',
+          desc: 'Регулярні поїздки місіонерської команди та підвіз людей із навколишніх сіл (Олізарівка, Кропивня) після вичерпання грантового резерву.'
         },
         en: {
-          badge: 'Trips & Community Care · H2 2027',
-          title: 'Fuel & villager shuttle from neighboring villages (12 trips)',
-          desc: 'Regular ministry team trips and organized transportation for believers and elderly residents from Olizarivka and Kropyvnia to Sunday services in H2 2027.'
+          badge: 'Operating Costs · H2 2027',
+          title: 'Fuel & transport (12 trips)',
+          desc: 'Regular trips by the missionary team and transportation of people from neighboring villages (Olizarivka, Kropyvnia) after the grant reserve is used.'
         }
       },
       {
@@ -619,14 +620,14 @@
         uah: '82 800 грн',
         usd: '(~$1 840)',
         uk: {
-          badge: 'Виїзди та допомога людям · II півріччя 2027',
-          title: 'Продуктові набори та 3 євангелізаційні заходи',
-          desc: '6 щомісячних роздач продуктових наборів для постійної громади (24 набори по 450 грн = 64 800 грн) та 3 великі святкові зустрічі для нових гостей із частуванням (18 000 грн).'
+          badge: 'Операційні витрати · II півріччя 2027',
+          title: 'Продуктові набори та євангелізаційні заходи',
+          desc: '6 щомісячних роздач наборів для постійної громади (24 набори по 450 грн = 64 800 грн) та 3 великі святкові/євангелізаційні заходи для нових гостей із додатковими наборами й частуванням (18 000 грн).'
         },
         en: {
-          badge: 'Trips & Community Care · H2 2027',
-          title: 'Monthly food packages & 3 major outreach events',
-          desc: '6 monthly food package distributions for regular attendees (24 packages at 450 UAH = 64,800 UAH) plus 3 major holiday outreach gatherings with meals for new guests (18,000 UAH).'
+          badge: 'Operating Costs · H2 2027',
+          title: 'Food packages & evangelistic outreach events',
+          desc: '6 monthly food package distributions for the regular congregation (24 packages × 450 UAH = 64,800 UAH) and 3 major holiday/evangelistic events for new guests with extra packages and refreshments (18,000 UAH).'
         }
       }
     ];
@@ -654,7 +655,7 @@
         gallery_hint: "Натисніть на фото, щоб відкрити у повному розмірі",
         proj_eyebrow: "Картотека потреб · 2027",
         proj_title: "Оберіть проєкт, який вам близький",
-        proj_desc: "Усі роботи волонтери виконують безоплатно — кошти потрібні лише на матеріали, дрова, транспорт і продуктову допомогу. Гортайте картки, щоб обрати конкретну потребу (загальний бюджет на 2027 рік: <strong>226 050 грн / ~$5 023</strong>).",
+        proj_desc: "Усі роботи волонтери виконують безоплатно — кошти потрібні лише на матеріали, обладнання, дрова, транспорт і продуктову допомогу. Гортайте картки за пріоритетом, щоб обрати конкретну потребу (загальний бюджет на 2027 рік: <strong>236 050 грн / ~$5 246</strong>).",
         filter_all: "Усі проєкти (14)",
         filter_house: "Дім молитви (12)",
         filter_ministry: "Виїзди та допомога людям (2)",
@@ -707,7 +708,7 @@
         gallery_hint: "Click any photo to view full size",
         proj_eyebrow: "Project Card Deck · 2027",
         proj_title: "Flip Through & Choose a Project",
-        proj_desc: "All labor is provided free of charge by volunteers — donations go solely toward materials, firewood, fuel, and food aid. Flip through the cards to support a specific need (total 2027 budget: <strong>226,050 UAH / ~$5,023</strong>).",
+        proj_desc: "All labor is provided free of charge by volunteers — donations go solely toward materials, equipment, firewood, fuel, and food aid. Flip through the cards in priority order to support a specific need (total 2027 budget: <strong>236,050 UAH / ~$5,246</strong>).",
         filter_all: "All Projects (14)",
         filter_house: "Prayer House (12)",
         filter_ministry: "Trips & Outreach (2)",
