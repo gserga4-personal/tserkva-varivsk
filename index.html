@@ -1,880 +1,949 @@
 <!DOCTYPE html>
-<html lang="uk" class="scroll-smooth">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Церква, що наближає до Бога — с. Варівськ</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Проєкт та кошторис 2027 — с. Варівськ (Картотека потреб)</title>
   <style>
-    body { font-family: 'Inter', sans-serif; color: #1e293b; background-color: #faf9f6; }
-    h1, h2, h3, .font-serif-display { font-family: 'Playfair Display', serif; }
-    .reveal { opacity: 0; transform: translateY(24px); transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .glass-nav { background: rgba(250, 249, 246, 0.92); backdrop-filter: blur(12px); }
-    .hero-shadow { text-shadow: 0 2px 16px rgba(15, 23, 42, 0.75); }
-    /* Ефект картотеки */
-    .rolodex-stack {
+    :root {
+      --bg: #f4f6f8;
+      --card-bg: #ffffff;
+      --ink: #18222f;
+      --muted: #526071;
+      --border: #d9e1ea;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --tag-bg: #eef2f6;
+      --success-bg: #ecfdf5;
+      --success-ink: #065f46;
+      --shadow: 0 12px 30px rgba(24, 34, 47, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header.page-header {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    header.page-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    header.page-header .subtitle {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .context-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .total-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .deck-wrapper {
+      position: relative;
+      margin: 12px 0 18px;
+    }
+
+    .deck-layer {
       position: relative;
     }
-    .rolodex-stack::before,
-    .rolodex-stack::after {
-      content: "";
+
+    .deck-ghost {
       position: absolute;
-      inset-inline: 16px;
-      height: 100%;
-      border-radius: 1.5rem;
-      background: #ffffff;
-      border: 1px solid #e7e5e4;
-      z-index: 0;
+      inset: 0;
+      border-radius: var(--radius);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
       pointer-events: none;
     }
-    .rolodex-stack::before {
-      top: -10px;
-      inset-inline: 28px;
-      opacity: 0.65;
+
+    .deck-ghost.g1 {
+      transform: translate(7px, 7px);
+      opacity: 0.72;
+      z-index: 1;
     }
-    .rolodex-stack::after {
-      top: -5px;
-      inset-inline: 14px;
-      opacity: 0.85;
+
+    .deck-ghost.g2 {
+      transform: translate(14px, 14px);
+      opacity: 0.45;
+      z-index: 0;
     }
-    .card-flip-anim {
-      animation: cardFlipIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .project-card {
+      position: relative;
+      z-index: 2;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
     }
-    @keyframes cardFlipIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+
+    .card-top {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--ink);
+    }
+
+    .pill.building {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .pill.ops {
+      background: var(--success-bg);
+      color: var(--success-ink);
+    }
+
+    .amount-box {
+      text-align: right;
+    }
+
+    .amount-uah {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .amount-usd {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 18px 22px 22px;
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    .card-summary {
+      margin: 0 0 14px;
+      color: var(--ink);
+      font-size: 0.96rem;
+    }
+
+    .visual-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .visual-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .visual-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .no-visual-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .details-box {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .details-box.open {
+      display: block;
+    }
+
+    .details-section {
+      margin-bottom: 12px;
+    }
+
+    .details-section h4 {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .details-section p, .details-section ul {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .details-section ul {
+      padding-left: 18px;
+    }
+
+    .details-section li {
+      margin-bottom: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .deck-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .deck-counter {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .summary-table-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+      overflow-x: auto;
+    }
+
+    .summary-table-wrap h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 700;
+    }
+
+    tr.clickable-row {
+      cursor: pointer;
+    }
+
+    tr.clickable-row:hover td {
+      background: #f8fafc;
+    }
+
+    tr.subtotal-row td {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    tr.grandtotal-row td {
+      background: var(--accent-soft);
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 920px;
+      width: 100%;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Проєкт та кошторис місіонерського служіння у с. Варівськ на 2027 рік</h1>
+      <p class="subtitle">План розвитку служіння та облаштування Дому молитви (Іванківська ТГ, Київська обл., вул. Кібенка, 20) для материнської церкви «Re;Church»</p>
 
-  <!-- Навігація -->
-  <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-stone-200/80 transition-all">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2.5 font-semibold text-slate-900">
-        <span class="w-8 h-8 rounded-lg bg-slate-900 text-amber-300 flex items-center justify-center text-sm font-bold">✝</span>
-        <span class="text-sm sm:text-base tracking-tight" data-i18n="nav_brand">Громада у Варівську</span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#about" class="hover:text-slate-950 transition" data-i18n="nav_about">Історія та життя</a>
-        <a href="#projects" class="hover:text-slate-950 transition" data-i18n="nav_projects">Проєкти 2027</a>
-        <a href="#team" class="hover:text-slate-950 transition" data-i18n="nav_team">Служителі</a>
-        <a href="#visit" class="hover:text-slate-950 transition" data-i18n="nav_visit">Зустрічі та адреса</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-stone-300 bg-white hover:bg-stone-100 text-slate-800 transition cursor-pointer">
-          EN
-        </button>
-        <a href="#projects" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition" data-i18n="nav_support">
-          Підтримати
-        </a>
+      <div class="context-box">
+        <div><strong>Громада та команда:</strong> 24 постійні повнолітні члени громади, недільна школа на 12 постійних дітей, команда з Києва (8+ служителів) та місцеві віряни; служіння у Варівську та сусідніх селах (Олізарівка, Кропивня).</div>
+        <div><strong>Принцип будівельних робіт:</strong> у господарських та ремонтних проєктах закладено <strong>виключно матеріали, обладнання та паливо для опалення</strong>. Усі будівельно-монтажні роботи виконують волонтери з числа братів церкви безоплатно.</div>
+        <div><strong>Фінансування у I півріччі 2027 р.:</strong> частина логістики (~28 833 грн на пальне, орієнтовно на 10–11 виїздів) та базові продуктові набори (~39 823 грн, на 3–4 видачі) покриваються чинним грантом MCEE «Надія поруч». Щонедільні чаювання (~3 000 грн/міс) фінансуються добровільними пожертвами команди. Грант не покриває капітальні потреби Дому молитви, господарські оновлення та II півріччя 2027 р.</div>
       </div>
+
+      <div class="summary-strip">
+        <div class="total-badge">Загальний бюджет запиту на 2027 рік: 236 050 грн (~$5 246 за курсом 45 грн/USD)</div>
+        <div style="font-size:0.86rem; color:var(--muted);">Будівництво/господарство: 119 650 грн (~$2 659) • Операційні (II півріччя): 116 400 грн (~$2 587)</div>
+      </div>
+    </header>
+
+    <div class="filters" role="tablist" aria-label="Фільтр напрямів">
+      <button class="filter-btn active" data-filter="all">Усі позиції (14)</button>
+      <button class="filter-btn" data-filter="building">Дім молитви — матеріали та дрова (12)</button>
+      <button class="filter-btn" data-filter="ops">Операційні витрати — II півріччя (2)</button>
     </div>
-  </header>
 
-  <!-- Перший екран (Яскраве 3D-відео без зайвого затемнення) -->
-  <section id="top" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden bg-slate-900 pt-16">
-    <video autoplay muted loop playsinline poster="media/photo-1.jpg" class="absolute inset-0 w-full h-full object-cover opacity-95 brightness-105">
-      <source src="media/hero-church.mp4" type="video/mp4" />
-    </video>
-    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-slate-950/25"></div>
-
-    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white py-20">
-      <span class="inline-block px-4 py-1.5 rounded-full bg-slate-950/45 backdrop-blur-md border border-white/25 text-amber-200 text-xs sm:text-sm font-medium mb-6" data-i18n="hero_badge">
-        Християнська громада у с. Варівськ · Київщина
-      </span>
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight mb-6 hero-shadow" data-i18n="hero_title">
-        Церква, що наближає до Бога
-      </h1>
-      <p class="text-base sm:text-xl text-white/95 max-w-2xl mx-auto leading-relaxed mb-9 hero-shadow" data-i18n="hero_subtitle">
-        Місце щирого спілкування, молитви, підтримки та теплого чаю під старою яблунею. Євангельський маяк для жителів Варівська, Олізарівки та Кропивні.
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm sm:text-base transition shadow-lg" data-i18n="hero_cta_primary">
-          Обрати проєкт для підтримки
-        </a>
-        <a href="#visit" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-slate-950/50 hover:bg-slate-950/70 backdrop-blur-md border border-white/35 text-white font-medium text-sm sm:text-base transition" data-i18n="hero_cta_secondary">
-          Недільні зустрічі о 12:00
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Історія громади, фотогалерея та 2 картки поруч (Свідчення + Будні та візія) -->
-  <section id="about" class="py-20 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="grid lg:grid-cols-12 gap-12 items-start reveal">
-      <div class="lg:col-span-6 space-y-5">
-        <p class="text-xs font-bold uppercase tracking-widest text-amber-700" data-i18n="about_eyebrow">Історія та життя громади</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight" data-i18n="about_title">
-          Жива родина віри у сільському Домі молитви
-        </h2>
-        <p class="text-slate-600 leading-relaxed" data-i18n="about_p1">
-          Служіння у Варівську розпочалося з приїздів віруючих із Димерської церкви, які проводили перші зібрання в сільській хаті. Згодом до праці приєдналася київська церква «Відродження» в особі Віктора Адамовича та його дружини Зої Терентіївни. Близько десяти років тому материнська церква «Відродження» придбала будинок на вул. Кібенка, 20, а місцеві віруючі власними силами відремонтували його та облаштували під Дім молитви.
-        </p>
-        <p class="text-slate-600 leading-relaxed" data-i18n="about_p2">
-          Після відходу у вічність Віктора Адамовича в лютому 2022 року та восьми місяців воєнних випробувань служіння відновилося у грудні 2022 року, після звільнення Київщини, під керівництвом пресвітера Юрія Васильовича. Сьогодні щонеділі на зібрання приходять 22–24 дорослих (а у свята — понад 30) та 11 дітей у недільну школу. У громаді вже 8 хрещених членів і 7 нових віруючих, які готуються до хрещення.
-        </p>
-        <p class="text-slate-600 leading-relaxed" data-i18n="about_p3">
-          Щомісяця дві неділі команда приїжджає з Києва наживо, а дві неділі громада збирається на спільні онлайн-богослужіння. Для багатьох самотніх жителів села це єдине місце, де можна почути добре слово, обійнятися, разом помолитися й випити теплого чаю під старою яблунею.
-        </p>
+    <div class="deck-wrapper">
+      <div class="deck-layer">
+        <div class="deck-ghost g2"></div>
+        <div class="deck-ghost g1"></div>
+        <article class="project-card" id="activeCard"></article>
       </div>
 
-      <!-- Фотогалерея громади -->
-      <div class="lg:col-span-6 space-y-3">
-        <div class="grid grid-cols-2 gap-3 sm:gap-4">
-          <button onclick="openLightbox('media/photo-1.jpg')" class="col-span-2 group relative overflow-hidden rounded-2xl shadow-md cursor-zoom-in block text-left">
-            <img src="media/photo-1.jpg" onerror="this.parentElement.style.display='none'" alt="Спілкування під яблунею" class="w-full h-64 sm:h-80 object-cover group-hover:scale-[1.02] transition duration-500" />
-          </button>
-          <button onclick="openLightbox('media/photo-2.jpg')" class="group relative overflow-hidden rounded-2xl shadow-sm cursor-zoom-in block">
-            <img src="media/photo-2.jpg" onerror="this.parentElement.style.display='none'" alt="Дім молитви у Варівську" class="w-full h-48 object-cover group-hover:scale-[1.03] transition duration-500" />
-          </button>
-          <button onclick="openLightbox('media/photo-3.jpg')" class="group relative overflow-hidden rounded-2xl shadow-sm cursor-zoom-in block">
-            <img src="media/photo-3.jpg" onerror="this.parentElement.style.display='none'" alt="Зустріч громади" class="w-full h-48 object-cover group-hover:scale-[1.03] transition duration-500" />
-          </button>
-          <button onclick="openLightbox('media/photo-4.jpg')" class="group relative overflow-hidden rounded-2xl shadow-sm cursor-zoom-in block">
-            <img src="media/photo-4.jpg" onerror="this.parentElement.style.display='none'" alt="Подвір'я церкви" class="w-full h-44 object-cover group-hover:scale-[1.03] transition duration-500" />
-          </button>
-          <button onclick="openLightbox('media/photo-5.jpg')" class="group relative overflow-hidden rounded-2xl shadow-sm cursor-zoom-in block">
-            <img src="media/photo-5.jpg" onerror="this.parentElement.style.display='none'" alt="Фасад будинку" class="w-full h-44 object-cover group-hover:scale-[1.03] transition duration-500" />
-          </button>
-        </div>
-        <p class="text-xs text-slate-400 text-right" data-i18n="gallery_hint">Натисніть на фото, щоб відкрити у повному розмірі</p>
+      <div class="deck-nav">
+        <button class="btn" id="prevBtn">← Попередня картка</button>
+        <div class="deck-counter" id="deckCounter">Картка 1 з 14</div>
+        <button class="btn btn-primary" id="nextBtn">Наступна картка →</button>
       </div>
     </div>
 
-    <!-- Два блоки поруч: Свідчення змін + Життя громади в будні та візія -->
-    <div class="grid md:grid-cols-2 gap-6 mt-10 reveal">
-      <div class="p-6 sm:p-7 rounded-3xl bg-amber-50/90 border border-amber-200/80 text-sm sm:text-base text-slate-700 leading-relaxed flex flex-col justify-between" data-i18n="about_story_card">
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">Свідчення змін</div>
-          <p>
-            Михайло із сусіднього с. Кропивня має інвалідність І групи з дитинства, але щиро шукав Бога. Команда громади почала підвозити його на зібрання, допомагала по господарству та передала велосипед для пересування селом. Через півтора року живої підтримки Михайло покаявся і прийняв святе водне хрещення.
-          </p>
-        </div>
-      </div>
-
-      <div class="p-6 sm:p-7 rounded-3xl bg-white border border-stone-200/90 shadow-sm text-sm sm:text-base text-slate-700 leading-relaxed flex flex-col justify-between" data-i18n="about_vision_card">
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Життя в будні та наша візія</div>
-          <p>
-            Між недільними зустрічами віруючі провідують немічних односельців, привозять ліки, допомагають із дровами та косінням трави, а подвір’я церкви відкрите для сусідів навіть у дрібницях — як ключ від хвіртки, щоб ходити навпростець по воду. Наша мрія — зрости до офіційно зареєстрованої помісної церкви та стати «євангельським маяком» для Варівська, Олізарівки й Кропивні, де немає жодного іншого храму чи дому молитви.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Настільна картотека проєктів (Rolodex) -->
-  <section id="projects" class="py-20 sm:py-24 bg-stone-100/90 border-y border-stone-200/80">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 reveal">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <p class="text-xs font-bold uppercase tracking-widest text-amber-700 mb-2" data-i18n="proj_eyebrow">Картотека потреб · 2027</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-3" data-i18n="proj_title">
-          Оберіть проєкт, який вам близький
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="proj_desc">
-          Усі роботи волонтери виконують безоплатно — кошти потрібні лише на матеріали, обладнання, дрова, транспорт і продуктову допомогу. Гортайте картки за пріоритетом, щоб обрати конкретну потребу (загальний бюджет на 2027 рік: <strong>236 050 грн / ~$5 246</strong>).
-        </p>
-      </div>
-
-      <!-- Фільтри-вкладки картотеки -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
-        <button id="filterAll" onclick="setProjectFilter('all')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-sm transition cursor-pointer" data-i18n="filter_all">
-          Усі проєкти (14)
-        </button>
-        <button id="filterHouse" onclick="setProjectFilter('house')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-300 hover:bg-stone-50 transition cursor-pointer" data-i18n="filter_house">
-          Дім молитви (12)
-        </button>
-        <button id="filterMinistry" onclick="setProjectFilter('ministry')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-300 hover:bg-stone-50 transition cursor-pointer" data-i18n="filter_ministry">
-          Виїзди та допомога людям (2)
-        </button>
-      </div>
-
-      <!-- Сама картка зі стопкою карток позаду -->
-      <div class="rolodex-stack pt-2">
-        <div id="projectCardContainer" class="relative z-10 bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-xl card-flip-anim">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-stone-100">
-            <span id="cardCategoryBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold">
-              Облаштування та господарські потреби Дому молитви
-            </span>
-            <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-500">
-              <span data-i18n="card_label">Картка</span>
-              <span id="cardCounter" class="px-2.5 py-0.5 rounded-md bg-stone-100 text-slate-900">1 / 14</span>
-            </div>
-          </div>
-
-          <div class="min-h-[210px] flex flex-col justify-between">
-            <div>
-              <h3 id="cardTitle" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 leading-snug">
-                Заміна аварійного ввідного проводу СІП від стовпа
-              </h3>
-              <p id="cardDesc" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                Закупівля 30 м проводу СІП-4 2×16 (на проліт 25 м із запасом для однофазного вводу 220 В) та лінійної арматури до ввідного щитка для підключення фахівцями ДТЕК.
-              </p>
-            </div>
-
-            <div class="pt-5 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold" data-i18n="card_budget_label">Потрібно на матеріали / витрати</div>
-                <div class="text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">
-                  <span id="cardUah">2 350 грн</span>
-                  <span id="cardUsd" class="text-base font-normal text-slate-500 ml-1">(~$52)</span>
-                </div>
-              </div>
-
-              <button onclick="openCurrentProjectModal()" class="px-6 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm sm:text-base shadow-sm transition cursor-pointer" data-i18n="card_cta">
-                Підтримати цей проєкт
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Кнопки перегортання карток -->
-      <div class="flex items-center justify-between gap-4 mt-6">
-        <button onclick="prevCard()" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-stone-50 border border-stone-300 text-slate-800 font-semibold text-sm shadow-sm transition cursor-pointer">
-          <span>←</span>
-          <span data-i18n="btn_prev">Попередня</span>
-        </button>
-
-        <div id="cardDots" class="hidden sm:flex items-center gap-1.5 flex-wrap justify-center"></div>
-
-        <button onclick="nextCard()" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
-          <span data-i18n="btn_next">Наступна картка</span>
-          <span>→</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Служителі -->
-  <section id="team" class="py-20 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 reveal">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <p class="text-xs font-bold uppercase tracking-widest text-amber-700 mb-2" data-i18n="team_eyebrow">Команда служіння</p>
-      <h2 class="text-3xl sm:text-4xl font-bold text-slate-900" data-i18n="team_title">Служителі громади</h2>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white p-6 rounded-3xl border border-stone-200 shadow-sm text-center">
-        <div class="w-16 h-16 rounded-full bg-slate-900 text-amber-300 font-serif-display text-xl font-bold flex items-center justify-center mx-auto mb-4">ЮВ</div>
-        <h3 class="text-xl font-bold text-slate-900" data-i18n="t1_name">Юрій Васильович</h3>
-        <p class="text-sm text-amber-700 font-medium mt-1 mb-4" data-i18n="t1_role">Пресвітер, лідер служіння</p>
-        <a href="tel:+380662831059" class="inline-block text-sm font-semibold text-slate-700 hover:text-amber-700 transition">+380 66 283 10 59</a>
-      </div>
-
-      <div class="bg-white p-6 rounded-3xl border border-stone-200 shadow-sm text-center">
-        <div class="w-16 h-16 rounded-full bg-slate-900 text-amber-300 font-serif-display text-xl font-bold flex items-center justify-center mx-auto mb-4">СГ</div>
-        <h3 class="text-xl font-bold text-slate-900" data-i18n="t2_name">Сергій Ганицький</h3>
-        <p class="text-sm text-amber-700 font-medium mt-1 mb-4" data-i18n="t2_role">Координатор проєктів</p>
-        <a href="tel:+380674018086" class="inline-block text-sm font-semibold text-slate-700 hover:text-amber-700 transition">+380 67 401 80 86</a>
-      </div>
-
-      <div class="bg-white p-6 rounded-3xl border border-stone-200 shadow-sm text-center">
-        <div class="w-16 h-16 rounded-full bg-slate-900 text-amber-300 font-serif-display text-xl font-bold flex items-center justify-center mx-auto mb-4">ЗТ</div>
-        <h3 class="text-xl font-bold text-slate-900" data-i18n="t3_name">Зоя Терентіївна</h3>
-        <p class="text-sm text-amber-700 font-medium mt-1 mb-4" data-i18n="t3_role">Служіння гостинності та зв’язок із громадою села</p>
-        <a href="tel:+380986450157" class="inline-block text-sm font-semibold text-slate-700 hover:text-amber-700 transition">+380 98 645 01 57</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Локація та розклад (12:00 + схема вулиць із запрошення + супутникове відео) -->
-  <section id="visit" class="py-20 bg-slate-900 text-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center reveal">
-      <div class="lg:col-span-5 space-y-6">
-        <p class="text-xs font-bold uppercase tracking-widest text-amber-400" data-i18n="visit_eyebrow">Запрошуємо на зустріч</p>
-        <h2 class="text-3xl sm:text-4xl font-bold leading-tight" data-i18n="visit_title">Неділя о 12:00 у Варівську</h2>
-        <p class="text-stone-300 leading-relaxed" data-i18n="visit_desc">
-          На вас чекають щире спілкування, спільна молитва, читання Слова Божого та теплий чай після зібрання. Зустрічі відбуваються щонеділі (наживо з командою та у форматі спільних онлайн-богослужінь).
-        </p>
-
-        <div class="space-y-4 pt-2 border-t border-white/15 text-sm">
-          <div>
-            <div class="text-stone-400 text-xs uppercase tracking-wider" data-i18n="visit_addr_label">Адреса Дому молитви</div>
-            <div class="font-semibold text-base mt-0.5" data-i18n="visit_addr">с. Варівськ, вул. Кібенка, 20 (поруч із Варівською школою та Укрпоштою 07233)</div>
-          </div>
-          <div>
-            <div class="text-stone-400 text-xs uppercase tracking-wider" data-i18n="visit_shuttle_label">Потрібен підвіз із с. Олізарівка чи с. Кропивня?</div>
-            <div class="font-semibold text-base mt-0.5">
-              <span data-i18n="visit_shuttle_contact">Зоя Терентіївна:</span>
-              <a href="tel:+380986450157" class="text-amber-300 hover:underline ml-1">098-645-0157</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 space-y-3">
-        <div class="flex items-center gap-2">
-          <button id="tabMapScheme" onclick="switchLocationView('scheme')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-slate-950 transition cursor-pointer" data-i18n="loc_tab_scheme">
-            Схема вулиць Варівська
-          </button>
-          <button id="tabMapVideo" onclick="switchLocationView('video')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition cursor-pointer" data-i18n="loc_tab_video">
-            3D-наближення з карти
-          </button>
-        </div>
-
-        <div id="viewMapScheme" class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#f5efe2] text-slate-900">
-          <img id="customMapImg" src="media/invitation-map.jpg" onerror="this.style.display='none'; document.getElementById('fallbackSvgMap').classList.remove('hidden');" alt="Схема розташування церкви у с. Варівськ" class="w-full max-h-[430px] object-contain mx-auto" />
-          
-          <div id="fallbackSvgMap" class="hidden p-4 sm:p-6">
-            <svg viewBox="0 0 640 380" class="w-full h-auto rounded-2xl bg-[#eef3f7] border border-slate-300">
-              <path d="M 40 65 L 480 42 L 510 340" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round"/>
-              <path d="M 40 65 L 480 42 L 510 340" stroke="#cbd5e1" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.4"/>
-              <path d="M 165 60 L 180 325 L 250 325" stroke="#ffffff" stroke-width="12" fill="none" stroke-linecap="round"/>
-              <path d="M 270 54 L 290 345" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round"/>
-              <path d="M 370 49 L 385 295 L 288 302" stroke="#ffffff" stroke-width="12" fill="none" stroke-linecap="round"/>
-              <path d="M 380 185 L 495 178" stroke="#ffffff" stroke-width="11" fill="none"/>
-
-              <text x="195" y="45" font-size="13" font-weight="600" fill="#334155" transform="rotate(-3 195 45)">вул. Власенка</text>
-              <text x="160" y="185" font-size="12" font-weight="600" fill="#475569" transform="rotate(87 160 185)">вул. Ювілейна</text>
-              <text x="266" y="185" font-size="13" font-weight="700" fill="#1e293b" transform="rotate(86 266 185)">вулиця Кібенка</text>
-              <text x="364" y="165" font-size="12" font-weight="600" fill="#475569" transform="rotate(86 364 165)">вулиця Т. Г. Шевченка</text>
-              <text x="485" y="195" font-size="12" font-weight="600" fill="#475569" transform="rotate(84 485 195)">вулиця Гагаріна</text>
-
-              <g transform="translate(525, 70)">
-                <rect x="0" y="0" width="44" height="34" rx="6" fill="#334155"/>
-                <polygon points="22,-10 -2,4 46,4" fill="#1e293b"/>
-                <rect x="8" y="10" width="8" height="8" fill="#fde68a"/>
-                <rect x="28" y="10" width="8" height="8" fill="#fde68a"/>
-                <text x="22" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Варівська</text>
-                <text x="22" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">школа</text>
-              </g>
-
-              <g transform="translate(382, 318)">
-                <circle cx="0" cy="0" r="13" fill="#64748b"/>
-                <rect x="-7" y="-5" width="14" height="10" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1.5"/>
-                <polyline points="-7,-5 0,1 7,-5" fill="none" stroke="#ffffff" stroke-width="1.5"/>
-                <text x="-20" y="5" text-anchor="end" font-size="13" font-weight="600" fill="#334155">Укрпошта 07233</text>
-              </g>
-
-              <g transform="translate(277, 132)">
-                <circle cx="0" cy="0" r="22" fill="#b91c1c" opacity="0.18"/>
-                <path d="M0 -24 C-11 -24 -19 -16 -19 -5 C-19 9 0 24 0 24 C0 24 19 9 19 -5 C19 -16 11 -24 0 -24 Z" fill="#b91c1c"/>
-                <path d="M-7 -3 L0 -10 L7 -3 L7 5 L-7 5 Z" fill="#ffffff"/>
-                <line x1="0" y1="-15" x2="0" y2="-9" stroke="#ffffff" stroke-width="2"/>
-                <line x1="-2.5" y1="-12.5" x2="2.5" y2="-12.5" stroke="#ffffff" stroke-width="2"/>
-                <text x="26" y="2" font-size="18" font-weight="800" fill="#0f172a">ЦЕРКВА</text>
-                <text x="26" y="19" font-size="12" font-weight="600" fill="#b91c1c">вул. Кібенка, 20</text>
-              </g>
-
-              <g transform="translate(585, 325)">
-                <text x="0" y="-18" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">N</text>
-                <polygon points="0,-12 -8,12 0,6 8,12" fill="#334155"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <div id="viewMapVideo" class="hidden rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-slate-800 aspect-video">
-          <video autoplay muted loop playsinline class="w-full h-full object-cover">
-            <source src="media/location-map.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Підвал -->
-  <footer class="bg-slate-950 text-stone-400 py-8 text-center text-xs border-t border-white/10">
-    <div class="max-w-6xl mx-auto px-4" data-i18n="footer_text">
-      © 2026–2027 Християнська громада у с. Варівськ · «Церква, що наближає до Бога»
-    </div>
-  </footer>
-
-  <!-- Модальне вікно підтримки проєкту -->
-  <div id="supportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-      <button onclick="closeSupportModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-slate-600 cursor-pointer">✕</button>
-      <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold mb-3" data-i18n="modal_badge">Участь у проєкті</span>
-      <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 mb-1">Підтримати проєкт</h3>
-      <p id="modalBudgetLine" class="text-sm font-semibold text-amber-700 mb-4"></p>
-      <p class="text-sm text-slate-600 leading-relaxed mb-5" data-i18n="modal_desc">
-        Щоб підтримати саме цей проєкт коштами чи матеріалами, зв’яжіться безпосередньо з координатором проєктів:
-      </p>
-      <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5 text-sm mb-5">
-        <div class="font-bold text-slate-900" data-i18n="t2_name">Сергій Ганицький</div>
-        <div class="text-slate-600" data-i18n="t2_role">Координатор проєктів</div>
-        <div><a href="tel:+380674018086" class="font-semibold text-amber-700 hover:underline">+380 67 401 80 86</a> (Viber / Telegram)</div>
-      </div>
-      <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700" data-i18n="modal_bank_note">
-        Офіційні банківські реквізити / посилання на Monobank-банку будуть додані найближчим часом після погодження з бухгалтерією.
-      </div>
-    </div>
+    <section class="summary-table-wrap">
+      <h2>Підсумковий зведений кошторис на 2027 рік (натисніть на рядок, щоб відкрити картку)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Напрям / Проєкт</th>
+            <th>Грн</th>
+            <th>USD (45 грн)</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTableBody"></tbody>
+      </table>
+    </section>
   </div>
 
-  <!-- Лайтбокс для перегляду фото у повній якості -->
-  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4 cursor-zoom-out">
-    <img id="lightboxImg" src="" alt="Фото у повному розмірі" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain" />
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-footer">
+        <span id="lightboxCaption"></span>
+        <button class="btn btn-primary" id="closeLightbox">Закрити</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    let currentLang = 'uk';
-    let currentFilter = 'all';
-    let currentCardIndex = 0;
-
-    // Порядок суворо за пріоритетом у кошторисі на 2027 рік (12 потреб Дому молитви + 2 операційні витрати на II півріччя)
-    const projectsData = [
+    const projects = [
       {
-        category: 'house',
-        uah: '2 350 грн',
-        usd: '(~$52)',
-        uk: {
-          badge: 'Пріоритет №1 · Дім молитви',
-          title: 'Заміна аварійного ввідного проводу СІП від стовпа',
-          desc: 'Закупівля 30 м проводу СІП-4 2×16 (на проліт 25 м із запасом для однофазного вводу 220 В) та лінійної арматури до ввідного щитка для підключення фахівцями ДТЕК.'
-        },
-        en: {
-          badge: 'Priority #1 · Prayer House',
-          title: 'Replacement of emergency power service drop cable (SIP)',
-          desc: 'Purchase of 30 m of SIP-4 2×16 cable (for a 25 m span with slack for a single-phase 220 V feed) and line hardware to the main panel for connection by DTEK technicians.'
+        id: "3.1",
+        code: "Проєкт 3.1",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 1",
+        title: "Заміна ввідного силового проводу СІП від сільської опори до ввідного щитка на будинку",
+        uah: 2350,
+        usd: "$52",
+        shortSummary: "Аварійний повітряний ввід від вуличного стовпа до зовнішнього ввідного боксу (чорний щиток біля димоходу) потребує заміни за вимогою електриків. Підключення на опорі та опломбування виконують фахівці ДТЕК Київські регіональні електромережі (Київобленерго), провід і арматуру купує громада.",
+        problem: "Повітряний ввідний провід від вуличного стовпа до зовнішнього ввідного боксу (чорний щиток на розі будинку біля димоходу) перебуває в аварійному стані й потребує заміни за вимогою місцевих електриків. Підключення на опорі та опломбування виконують фахівці ДТЕК Київські регіональні електромережі (Київобленерго), проте провід і арматуру громада має придбати самостійно.",
+        solution: "Закупівля самонесучого ізольованого проводу марки СІП-4 2×16 (для стандартного однофазного вводу 220 В) довжиною 30 м.п. (25 м прольоту + 5 м запасу на підйом по стовпу та спуск у щиток) разом із натяжною та проколюючою арматурою.",
+        breakdown: [
+          "Провід самонесучий ізольований СІП-4 2×16 (30 м.п. із запасом на підйом по стовпу та спуск) — 1 050 грн",
+          "Арматура для СІП (2 анкерні натяжні затискачі, 2 герметичні проколюючі затискачі на ЛЕП, фасадний кронштейн/гак) — 900 грн",
+          "УФ-стійка гофрована труба/металорукав для спуску по стіні в щиток, сальники, хомути — 400 грн"
+        ],
+        image: null,
+        imageNote: "Окремої схеми/ілюстрації для проєкту 3.1 у папці «PR - Варівська» немає; стан кабелю та щитка біля димоходу видно на загальних фото фасаду."
+      },
+      {
+        id: "3.2",
+        code: "Проєкт 3.2",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 2",
+        title: "Заміна зовнішнього димоходу",
+        uah: 10000,
+        usd: "$222",
+        shortSummary: "Заміна старої одинарної оцинкованої труби на фронтоні на утеплений нержавіючий димохід («сендвіч», ~4,5–5 м до висоти ~6,2 м — на 0,5 м вище конька) із ревізією та конденсатовідвідником.",
+        problem: "Діюча зовнішня одинарна оцинкована труба на фронтоні має сліди прогоряння, утворює значний конденсат через відсутність утеплення і призводить до забруднення стіни сажею.",
+        solution: "Демонтаж старої конструкції та встановлення сертифікованого двостінного утепленого димоходу з нержавіючої сталі («сендвіч») завдовжки ~4,5–5 м від виходу зі стіни фронтону (висота виходу ~2,3 м від землі, що забезпечує виведення оголовка на висоту ~6,2 м — на 0,5 м вище конька покрівлі) з монтажем опорного трійника з ревізією та конденсатовідвідником.",
+        breakdown: [
+          "Труба двостінна термоізольована з нержавіючої сталі (4–5 елементів довжиною 1 м) — 5 600 грн",
+          "Трійник утеплений із ревізійним люком та стаканом для збору конденсату — 1 500 грн",
+          "Комплектуючі (коліна 45° для обходу карнизу, прохідний стіновий вузол, захисний дефлектор) — 1 800 грн",
+          "Кріпильні елементи (силові кронштейни, стінові хомути, розвантажувальна пластина, термогерметик 1200°C) — 1 100 грн"
+        ],
+        image: {
+          src: "https://drive.google.com/uc?export=view&id=1MVLui9Qh881VQvgqFknXOiBFzh7jFJIr",
+          fallbackUrl: "https://drive.google.com/file/d/1MVLui9Qh881VQvgqFknXOiBFzh7jFJIr/view?usp=drivesdk",
+          caption: "Матеріал із папки «PR - Варівська»: Проект 3.2. Заміна зовнішнього димоходу.jpeg"
         }
       },
       {
-        category: 'house',
-        uah: '10 000 грн',
-        usd: '(~$222)',
-        uk: {
-          badge: 'Пріоритет №2 · Дім молитви',
-          title: 'Заміна зовнішнього димоходу',
-          desc: 'Встановлення утепленого нержавіючого димоходу («сендвіч», ~4,5–5 м від виходу зі стіни до висоти ~6,2 м) із ревізією та конденсатовідвідником замість старої труби.'
-        },
-        en: {
-          badge: 'Priority #2 · Prayer House',
-          title: 'Replacement of exterior chimney',
-          desc: 'Installation of an insulated double-wall stainless steel chimney (~4.5–5 m from wall exit to ~6.2 m height) with inspection tee and condensate drain instead of the old pipe.'
+        id: "3.3",
+        code: "Проєкт 3.3",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 3",
+        title: "Закупівля та доставка дров для опалення Дому молитви (4 м³)",
+        uah: 14000,
+        usd: "$311",
+        shortSummary: "4 складометри колотих дров твердих порід (дуб, граб, береза) із доставкою до с. Варівськ для регулярного прогрівання зали перед богослужіннями, недільною школою та малими групами.",
+        problem: "У холодну пору року приміщення Дому молитви опалюється дров’яною піччю/котлом, тому для регулярного прогрівання зали перед недільними богослужіннями, дитячими зустрічами та малими групами необхідний запас сухого твердолистяного палива на опалювальний сезон.",
+        solution: "Закупівля 4 м³ (складометрів) колотих дров твердих порід (дуб, граб, береза) із доставкою до с. Варівськ та складуванням силами волонтерів громади.",
+        breakdown: [
+          "Дрова паливні колоті твердих порід (4 м³ × 3 500 грн із доставкою по Київській обл. / Іванківській ТГ) — 14 000 грн"
+        ],
+        image: null,
+        imageNote: "Окремої схеми/ілюстрації для закупівлі дров у папці «PR - Варівська» немає."
+      },
+      {
+        id: "3.4",
+        code: "Проєкт 3.4",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 4",
+        title: "Підшивка карнизних звисів (ПВХ-софіти) та монтаж водостічної системи",
+        uah: 17400,
+        usd: "$387",
+        shortSummary: "Перфоровані ПВХ-софіти по периметру звисів (~42 м.п.), водостоки вздовж двох скатів (ринви 24 м, 4 стояки) та 4 поверхневі лотки для відведення води від фундаменту.",
+        problem: "Відкриті дерев'яні конструкції крокв по периметру будівлі піддаються регулярному зволоженню від косих дощів і туманів. Відсутність системи організованого водовідведення призводить до руйнування цоколю та замокання ґрунту під фундаментами.",
+        solution: "Монтаж перфорованих ПВХ-софітів по периметру карнизних та фронтонних звисів (~42 м.п.) для забезпечення нормативної вентиляції підпокрівельного простору та захисту від вологи; монтаж підвісної водостічної системи вздовж двох поздовжніх скатів (жолоби 24 м.п., 4 вертикальні стояки по ~3,2 м); встановлення поверхневих водовідвідних лотків для відведення дощової води на 1,5–2 м від стін і цоколю.",
+        breakdown: [
+          "Софіт ПВХ перфорований і суцільний (~20 м²) — 5 400 грн",
+          "Профілі кріплення (J-профіль, H-профіль, лобова планка/фаска ~45 м.п., рейка, метизи) — 4 100 грн",
+          "Пластикова система водовідведення (жолоби 24 м, труби 13 м, 4 лійки, коліна, кронштейни, хомути) — 6 500 грн",
+          "Поверхневі водовідвідні лотки / подовжувачі зливу від фундаменту (4 шт. по 1,5–2 м) — 1 400 грн"
+        ],
+        image: {
+          src: "https://drive.google.com/uc?export=view&id=1whJ5l7070pGb-NdSH6sdx3OwKWnr7r-e",
+          fallbackUrl: "https://drive.google.com/file/d/1whJ5l7070pGb-NdSH6sdx3OwKWnr7r-e/view?usp=drivesdk",
+          caption: "Матеріал із папки «PR - Варівська»: Проект 3.4. Підшивка карнизних звисів (ПВХ-софіти) та монтаж водостічної системи.jpeg (вузол у розрізі)"
         }
       },
       {
-        category: 'house',
-        uah: '14 000 грн',
-        usd: '(~$311)',
-        uk: {
-          badge: 'Пріоритет №3 · Дім молитви',
-          title: 'Закупівля дров для опалення (4 м³)',
-          desc: '4 складометри колотих дров твердих порід (дуб, граб, береза) із доставкою для опалення приміщення в холодну пору року.'
-        },
-        en: {
-          badge: 'Priority #3 · Prayer House',
-          title: 'Firewood supply for heating (4 m³)',
-          desc: '4 stacked cubic meters of split hardwood (oak, hornbeam, birch) delivered to heat the building during cold weather.'
+        id: "3.5",
+        code: "Проєкт 3.5",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 5",
+        title: "Подовжений навіс над основним ґанком (вхід із боку саду)",
+        uah: 7000,
+        usd: "$156",
+        shortSummary: "Демонтаж старого козирка та монтаж зварного металевого односхилого навісу (~2,2 × 2,2 м) над усіма 4 сходинками для захисту від снігу й ожеледі.",
+        problem: "Старий навіс над основним ґанком відривається від опорної стіни. Через малу площу перекриття сніг і талі води падають безпосередньо на сходи, утворюючи ожеледь і створюючи травмонебезпечні умови для людей похилого віку та дітей.",
+        solution: "Повний демонтаж старої конструкції; виготовлення та монтаж зварного металевого односхилого навісу (~2,2 × 2,2 м) з додатковим виносом уперед на опорних стійках для перекриття всіх 4 сходинок.",
+        breakdown: [
+          "Металева профільна труба (ферми, зв'язки та опорні стійки, ~24 м.п.) — 3 200 грн",
+          "Профнастил покрівельний (~6 м²), вітрові та примикаючі планки — 2 400 грн",
+          "Витратні матеріали (анкери, саморізи, електроди, круги, ґрунт-емаль, цемент і щебінь для опор) — 1 400 грн"
+        ],
+        image: {
+          src: "https://drive.google.com/uc?export=view&id=1UmfViebU2csMg6SeU0TtCdxa8FBajSn3",
+          fallbackUrl: "https://drive.google.com/file/d/1UmfViebU2csMg6SeU0TtCdxa8FBajSn3/view?usp=drivesdk",
+          caption: "Матеріал із папки «PR - Варівська»: Проект 3.5. Подовжений навіс над основним ґанком (вхід із боку саду).jpeg"
         }
       },
       {
-        category: 'house',
-        uah: '17 400 грн',
-        usd: '(~$387)',
-        uk: {
-          badge: 'Пріоритет №4 · Дім молитви',
-          title: 'Підшивка звисів даху (софіти), водостоки та водовідведення',
-          desc: 'Монтаж вентильованих ПВХ-софітів по периметру покрівлі (~42 м.п.), водостічної системи (ринви 24 м, 4 стояки) та 4 поверхневих лотків для відведення води від фундаменту.'
-        },
-        en: {
-          badge: 'Priority #4 · Prayer House',
-          title: 'Roof eaves soffits, gutters & surface drainage',
-          desc: 'Installation of ventilated PVC soffits around the roof perimeter (~42 m), rainwater system (24 m gutters, 4 downspouts), and 4 surface drainage channels to direct water away from the foundation.'
+        id: "3.6",
+        code: "Проєкт 3.6",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 6",
+        title: "Придбання складної алюмінієвої драбини (3-секційної, ~8,5–9,5 м)",
+        uah: 10500,
+        usd: "$233",
+        shortSummary: "3-секційна алюмінієва драбина (3×12 або 3×13 сходинок, ~8,5–9 м) для монтажу софітів і водостоків (~3,2 м), обслуговування фронтонів (~5,7 м) та димоходу (~6,2 м).",
+        problem: "Для монтажу софітів і водостоків (висота звисів ~3,2 м), обслуговування фронтонів (висота в коньку ~5,7 м) та чищення/монтажу димоходу (~6,2 м) потрібна надійна складна драбина. 3-секційна драбина ~8,5–9 м легша у перенесенні й перевезенні за 10-метрову та повністю перекриває максимальну висоту будинку 6,2 м.",
+        solution: "Придбання 3-секційної алюмінієвої драбини для потреб поточного та капітального обслуговування будівлі волонтерами.",
+        breakdown: [
+          "Складна 3-секційна алюмінієва драбина (3×12 або 3×13 сходинок) — 10 500 грн"
+        ],
+        image: null,
+        imageNote: "Окремої схеми/ілюстрації для драбини у папці «PR - Варівська» немає."
+      },
+      {
+        id: "3.7",
+        code: "Проєкт 3.7",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 7",
+        title: "Зовнішнє оформлення вікон (відливи та укоси на 11 вікон)",
+        uah: 5500,
+        usd: "$122",
+        shortSummary: "Металеві відливи з полімерним покриттям (~14 м.п.) та утеплення й герметизація зовнішніх укосів (~44 м.п.) на 11 вікон.",
+        problem: "Після встановлення енергоефективних металопластикових вікон (2 вікна веранди, 6 типових двостулкових, 1 сантехнічне мале та 2 фронтонних горищних вікна) зовнішня поліуретанова піна залишається відкритою до сонячного ультрафіолету та опадів. Відсутність водовідливних планок провокує намокання зовнішніх підвіконних зон.",
+        solution: "Монтаж захисних полімерних металевих відливів (~14 м.п.) із бічними заглушками та комплексне вирівнювання і герметизація зовнішніх укосів (~44 м.п.) за допомогою фасадного пінополістиролу, армувальної сітки та гідрозахисного фінішного шару.",
+        breakdown: [
+          "Відливи металеві оцинковані з полімерним покриттям та заглушками (~14 м.п.) — 2 100 грн",
+          "Матеріали для зовнішніх укосів (екструдований пінополістирол, клейова суміш, склосітка, фасадний захист) — 3 400 грн"
+        ],
+        image: {
+          src: "https://drive.google.com/uc?export=view&id=1eWzjCDWsOc3-c4QjnCgy6HenWXTeU6sd",
+          fallbackUrl: "https://drive.google.com/file/d/1eWzjCDWsOc3-c4QjnCgy6HenWXTeU6sd/view?usp=drivesdk",
+          caption: "Матеріал із папки «PR - Варівська»: Проект 3.7. Зовнішнє оформлення вікон (відливи та укоси на 11 вікон).jpeg"
         }
       },
       {
-        category: 'house',
-        uah: '7 000 грн',
-        usd: '(~$156)',
-        uk: {
-          badge: 'Пріоритет №5 · Дім молитви',
-          title: 'Подовжений металевий навіс над головним ґанком',
-          desc: 'Демонтаж старого козирка та монтаж навісу (~2,2 × 2,2 м) над усіма 4 сходинками для захисту від снігу й ожеледі.'
-        },
-        en: {
-          badge: 'Priority #5 · Prayer House',
-          title: 'Extended metal canopy over the main porch',
-          desc: 'Dismantling the old awning and installing a canopy (~2.2 × 2.2 m) over all 4 steps to protect against snow and ice.'
+        id: "3.8",
+        code: "Проєкт 3.8",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 8",
+        title: "Заміна 2 стандартних дверних блоків та встановлення 1 складаних дверей-гармошки між залою і кухнею",
+        uah: 12800,
+        usd: "$284",
+        shortSummary: "Заміна 2 зношених дверних блоків і встановлення глухих дверей-гармошки між залою та кухнею (де мало місця для звичайних стулок/відкату) для зонування та збереження тепла.",
+        problem: "Двоє стандартних дверей зношені й потребують повної заміни. Між великою залою (де стоїть опалювальний котел/піч) та кухнею немає вільного місця вздовж стін для відкочування звичайних розсувних дверей чи розкривання стулок, тому потрібні компактні складані двері-гармошка.",
+        solution: "Монтаж двох нових глухих міжкімнатних блоків у зборі та встановлення складаних дверей-гармошки з посиленими глухими ламелями, верхньою напрямною рейкою та магнітним замком (з урахуванням безпечної відстані від опалювального приладу).",
+        breakdown: [
+          "2 комплекти міжкімнатних дверей у зборі (полотно, коробка, лиштва на 2 боки, петлі, ручки-защіпки) — 9 000 грн",
+          "1 комплект складаних дверей-гармошки (посилені глухі ламелі шириною 820–1000 мм, верхня напрямна рейка, ролики, магнітний замок, добірні планки) — 3 200 грн",
+          "Монтажна піна, анкери, кріплення — 600 грн"
+        ],
+        image: null,
+        imageNote: "Окремої схеми/ілюстрації для дверей у папці «PR - Варівська» немає."
+      },
+      {
+        id: "3.9",
+        code: "Проєкт 3.9",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 9",
+        title: "Будівництво утепленого вуличного туалету за схемою «спина до спини» з цегляним подіумом та обігрівом",
+        uah: 16000,
+        usd: "$356",
+        shortSummary: "Компактна утеплена каркасна споруда (~1,3–1,4 × 2,1–2,3 м) над наявною ямою на 2 протилежні входи: сидяче відділення з цегляним подіумом прямого падіння й обігрівом (1–1,5 кВт) та чоловіче відділення з пісуаром, дифавтомат і вентиляція Ø110 мм.",
+        problem: "Наявна кабінка з ОСБ має незручний дерев'яний поміст, який постійно намокає спереду, та не має обігріву взимку. Невелика яма не дозволяє зручно поставити дві кабінки поруч, а звичайний фаянсовий унітаз без змиву швидко забруднюється. Утеплений каркас на 50 мм прогрівається за 10–15 хвилин (на відміну від холодної цегли при епізодичному відвідуванні).",
+        solution: "Компонування «спина до спини» з відкриванням дверей назовні для зручності літніх людей: спереду над ямою — сидяче відділення із закритим цегляним подіумом прямого падіння (~42–45 см) та теплим сидінням; за утепленою перегородкою — чоловіче відділення з настінним пісуаром і зливом Ø50 мм у ту саму яму; 15 м кабелю в гофрі, світло, обігрівач 1–1,5 кВт та дифавтомат 16 А / 30 мА.",
+        breakdown: [
+          "Каркас, підлога, односхилий дах та 2 вхідні двері (брус, дошка, ОСБ, профнастил, фурнітура) — 7 200 грн",
+          "Утеплення сидячої кабінки та перегородки (мінвата/пінопласт 50 мм, плівки, внутрішня вологостійка обшивка) — 2 500 грн",
+          "Цегляний подіум прямого падіння та чоловічий пісуар (цегла ~70 шт., кладочна суміш/штукатурка, фарба-емаль, тепле сидіння-кришка, настінний пісуар, труба 50 мм, вентиляційна труба 110 мм) — 2 600 грн",
+          "Електромонтаж (15 м кабелю ВВГнг 3×2,5 у гофрі, трос, дифавтомат 16 А / 30 мА, вологозахищена розетка, вимикач, світильники) — 2 400 грн",
+          "Настінний обігрівач для сидячої кабінки (керамічний тепловентилятор або ІЧ-обігрівач 1–1,5 кВт) — 1 300 грн"
+        ],
+        image: {
+          src: "https://drive.google.com/uc?export=view&id=1KG4g8Htko2jBkEuQXcy7M-8CZ503U3BQ",
+          fallbackUrl: "https://drive.google.com/file/d/1KG4g8Htko2jBkEuQXcy7M-8CZ503U3BQ/view?usp=drivesdk",
+          caption: "Матеріал із папки «PR - Варівська»: Проект 3.9. Будівництво утепленого вуличного туалету за схемою «спина до спини» з цегляним подіумом та обігрівом.jpeg (план і розріз)"
         }
       },
       {
-        category: 'house',
-        uah: '10 500 грн',
-        usd: '(~$233)',
-        uk: {
-          badge: 'Пріоритет №6 · Дім молитви',
-          title: 'Складна 3-секційна алюмінієва драбина (~8,5–9 м)',
-          desc: 'Для монтажу софітів і водостоків, обслуговування фронтонів та чищення димоходу.'
-        },
-        en: {
-          badge: 'Priority #6 · Prayer House',
-          title: 'Folding 3-section aluminum ladder (~8.5–9 m)',
-          desc: 'For installing soffits and gutters, maintaining gables, and cleaning the chimney.'
+        id: "3.10",
+        code: "Проєкт 3.10",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 10",
+        title: "Встановлення наливного дачного рукомийника «Мойдодир» (на кухню)",
+        uah: 2600,
+        usd: "$58",
+        shortSummary: "Автономний умивальник «Мойдодир» (модель типу Т-4) із тумбою, нержавіючою мийкою, наливним бачком із краном, дзеркалом та ємністю для зливу за відсутності централізованого водопроводу.",
+        problem: "За відсутності централізованого водопостачання потрібен зручний автономний рукомийник із бачком, краном, мийкою та дзеркалом для миття рук і посуду під час зібрань та чаювань.",
+        solution: "Встановлення на кухні автономного наливного умивальника з ємністю для зливу води.",
+        breakdown: [
+          "Дачний умивальник «Мойдодир» (тумба ЛДСП, нержавіюча мийка, наливний бачок із краном, дзеркало — модель типу Т-4) + гофра/сифон та ємність для зливу — 2 600 грн"
+        ],
+        image: {
+          src: "https://drive.google.com/uc?export=view&id=1nJy7usulZPjGK0ZOK6SkB-kNRcb2N9ui",
+          fallbackUrl: "https://drive.google.com/file/d/1nJy7usulZPjGK0ZOK6SkB-kNRcb2N9ui/view?usp=drivesdk",
+          caption: "Матеріал із папки «PR - Варівська»: Проект 3.10. Встановлення наливного дачного рукомийника «Мойдодир» (на кухню).jpeg"
         }
       },
       {
-        category: 'house',
-        uah: '5 500 грн',
-        usd: '(~$122)',
-        uk: {
-          badge: 'Пріоритет №7 · Дім молитви',
-          title: 'Зовнішнє оформлення 11 вікон',
-          desc: 'Монтаж металевих відливів (~14 м.п.) та утеплення й герметизація зовнішніх укосів (~44 м.п.).'
-        },
-        en: {
-          badge: 'Priority #7 · Prayer House',
-          title: 'Exterior finishing of 11 windows',
-          desc: 'Installation of metal window sills (~14 m) and insulation plus sealing of exterior window reveals (~44 m).'
-        }
+        id: "3.11",
+        code: "Проєкт 3.11",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 11",
+        title: "Пошиття/закупівля утеплених чохлів на 40 стільців у залу зібрань",
+        uah: 18000,
+        usd: "$400",
+        shortSummary: "40 м’яких знімних утеплених чохлів із поролоновою/синтепоновою підкладкою (по 450 грн/шт.) на жорсткі фанерні стільці типу ISO для комфорту людей похилого віку в холодну пору року.",
+        problem: "Наявні стільці типу ISO мають жорсткі фанерні сидіння та спинки й потребують м'яких утеплених знімних чохлів для комфорту людей похилого віку в холодну пору року та охайного вигляду зали.",
+        solution: "Пошиття або закупівля 40 утеплених чохлів на сидіння і спинку стільців типу ISO.",
+        breakdown: [
+          "40 утеплених чохлів на стільці типу ISO з поролоновою/синтепоновою підкладкою на сидіння і спинку (по 450 грн/шт.) — 18 000 грн"
+        ],
+        image: null,
+        imageNote: "Окремої схеми/ілюстрації для чохлів на стільці у папці «PR - Варівська» немає."
       },
       {
-        category: 'house',
-        uah: '12 800 грн',
-        usd: '(~$284)',
-        uk: {
-          badge: 'Пріоритет №8 · Дім молитви',
-          title: 'Заміна 2 стандартних дверей та 1 складані двері-гармошка',
-          desc: 'Заміна двох зношених блоків і встановлення глухих дверей-гармошки між залою та кухнею для візуального зонування та збереження тепла.'
-        },
-        en: {
-          badge: 'Priority #8 · Prayer House',
-          title: 'Replacement of 2 standard doors & 1 folding door',
-          desc: 'Replacing two worn door units and installing a solid folding door between the hall and kitchen for visual zoning and heat retention.'
-        }
+        id: "3.12",
+        code: "Проєкт 3.12",
+        group: "building",
+        groupLabel: "Дім молитви • Пріоритет 12",
+        title: "Внутрішнє реставраційне фарбування 6 міжкімнатних дверей з укосами",
+        uah: 3500,
+        usd: "$78",
+        shortSummary: "Шліфування, ґрунтування та фарбування 6 міжкімнатних дверей з укосами безпечною акриловою емаллю без запаху на водній основі (висихання 2–4 год).",
+        problem: "Старі міжкімнатні двері та укоси мають зношене лакофарбове покриття. Оскільки приміщення консервується між зібраннями на 5–6 днів, традиційні алкідні емалі накопичували б стійкий токсичний запах, шкідливий для громади.",
+        solution: "Механічна підготовка і шліфування полотен і коробок, шпаклювання дефектів, ґрунтування акриловим адгезійним ґрунтом та фарбування безпечною поліуретан-акриловою емаллю без запаху.",
+        breakdown: [
+          "Емаль водно-дисперсійна поліуретан-акрилова без запаху (2 банки по 2,5 л) — 2 200 грн",
+          "Ґрунтовка адгезійна глибокого проникнення (3 л) — 450 грн",
+          "Витратні матеріали (шпаклівка по дереву, абразивні матеріали, малярні стрічки, пензлі, валики) — 850 грн"
+        ],
+        image: null,
+        imageNote: "Окремої схеми/ілюстрації для фарбування дверей у папці «PR - Варівська» немає."
       },
       {
-        category: 'house',
-        uah: '16 000 грн',
-        usd: '(~$356)',
-        uk: {
-          badge: 'Пріоритет №9 · Дім молитви',
-          title: 'Утеплений вуличний туалет «спина до спини» з обігрівом',
-          desc: 'Компактна споруда (~1,3–1,4 × 2,1–2,3 м) над наявною ямою на 2 протилежні входи (чоловіче відділення з настінним пісуаром, жіноче — цегляний поміст прямого падіння з теплим сидінням), вентиляція Ø110 мм, світло, дифавтомат та обігрівач.'
-        },
-        en: {
-          badge: 'Priority #9 · Prayer House',
-          title: 'Insulated heated back-to-back outdoor restroom',
-          desc: 'Compact structure (~1.3–1.4 × 2.1–2.3 m) over the existing pit with 2 opposite entrances (men’s stall with wall urinal; women’s — brick direct-drop platform with warm seat), Ø110 mm ventilation, lighting, RCBO breaker, and heater.'
-        }
+        id: "1",
+        code: "Напрям 1",
+        group: "ops",
+        groupLabel: "Операційні витрати • II півріччя 2027",
+        title: "Паливо та транспортні витрати (II півріччя 2027 року — 12 виїздів)",
+        uah: 33600,
+        usd: "$747",
+        shortSummary: "Регулярні поїздки команди місіонерів та благовісників (2 виїзди на місяць, разом 12 виїздів у II півріччі) та підвіз літніх людей і сімей із дітьми з навколишніх сіл (Олізарівка, Кропивня) після завершення грантового залишку.",
+        problem: "Наявного грантового залишку пального (~28 833 грн) вистачає орієнтовно на I півріччя 2027 року (розрахунково на 10–11 виїздів). У II півріччі потрібен окремий ресурс для регулярних поїздок команди та підвозу мешканців навколишніх сіл на недільні богослужіння.",
+        solution: "Забезпечення 12 виїздів у II півріччі 2027 року за розрахунком 2 800 грн за виїзд.",
+        breakdown: [
+          "12 виїздів × 2 800 грн = 33 600 грн (~$747)"
+        ],
+        image: null,
+        imageNote: "Окремої схеми/ілюстрації для транспортного напряму у папці «PR - Варівська» немає."
       },
       {
-        category: 'house',
-        uah: '2 600 грн',
-        usd: '(~$58)',
-        uk: {
-          badge: 'Пріоритет №10 · Дім молитви',
-          title: 'Наливний дачний рукомийник «Мойдодир»',
-          desc: 'Автономний умивальник із тумбою, нержавіючою мийкою, бачком із краном, дзеркалом та зливом для кухні.'
-        },
-        en: {
-          badge: 'Priority #10 · Prayer House',
-          title: 'Gravity-fed washbasin unit (“Moidodyr”)',
-          desc: 'Self-contained washbasin with cabinet, stainless steel sink, water tank with tap, mirror, and drain for the kitchen.'
-        }
-      },
-      {
-        category: 'house',
-        uah: '18 000 грн',
-        usd: '(~$400)',
-        uk: {
-          badge: 'Пріоритет №11 · Дім молитви',
-          title: 'Утеплені чохли на 40 стільців у залу зібрань',
-          desc: 'Пошиття або закупівля 40 м’яких знімних чохлів із поролоновою/синтепоновою підкладкою (по 450 грн/шт.) на жорсткі фанерні стільці типу ISO для комфорту літніх людей у холодну пору року.'
-        },
-        en: {
-          badge: 'Priority #11 · Prayer House',
-          title: 'Insulated covers for 40 chairs in the assembly hall',
-          desc: 'Sewing or purchasing 40 soft removable covers with foam/sintepon padding (450 UAH each) for rigid ISO-style plywood chairs to keep elderly attendees comfortable in cold weather.'
-        }
-      },
-      {
-        category: 'house',
-        uah: '3 500 грн',
-        usd: '(~$78)',
-        uk: {
-          badge: 'Пріоритет №12 · Дім молитви',
-          title: 'Внутрішнє фарбування 6 дверей з укосами',
-          desc: 'Шліфування, ґрунтування та фарбування безпечною акриловою емаллю без запаху на водній основі.'
-        },
-        en: {
-          badge: 'Priority #12 · Prayer House',
-          title: 'Interior painting of 6 doors with reveals',
-          desc: 'Sanding, priming, and painting with safe, odorless water-based acrylic enamel.'
-        }
-      },
-      {
-        category: 'ministry',
-        uah: '33 600 грн',
-        usd: '(~$747)',
-        uk: {
-          badge: 'Операційні витрати · II півріччя 2027',
-          title: 'Паливо та транспорт (12 виїздів)',
-          desc: 'Регулярні поїздки місіонерської команди та підвіз людей із навколишніх сіл (Олізарівка, Кропивня) після вичерпання грантового резерву.'
-        },
-        en: {
-          badge: 'Operating Costs · H2 2027',
-          title: 'Fuel & transport (12 trips)',
-          desc: 'Regular trips by the missionary team and transportation of people from neighboring villages (Olizarivka, Kropyvnia) after the grant reserve is used.'
-        }
-      },
-      {
-        category: 'ministry',
-        uah: '82 800 грн',
-        usd: '(~$1 840)',
-        uk: {
-          badge: 'Операційні витрати · II півріччя 2027',
-          title: 'Продуктові набори та євангелізаційні заходи',
-          desc: '6 щомісячних роздач наборів для постійної громади (24 набори по 450 грн = 64 800 грн) та 3 великі святкові/євангелізаційні заходи для нових гостей із додатковими наборами й частуванням (18 000 грн).'
-        },
-        en: {
-          badge: 'Operating Costs · H2 2027',
-          title: 'Food packages & evangelistic outreach events',
-          desc: '6 monthly food package distributions for the regular congregation (24 packages × 450 UAH = 64,800 UAH) and 3 major holiday/evangelistic events for new guests with extra packages and refreshments (18,000 UAH).'
-        }
+        id: "2",
+        code: "Напрям 2",
+        group: "ops",
+        groupLabel: "Операційні витрати • II півріччя 2027",
+        title: "Продуктові набори та харчування на євангелізаційні заходи (II півріччя 2027 року)",
+        uah: 82800,
+        usd: "$1 840",
+        shortSummary: "6 щомісячних роздач продуктових наборів для постійної громади (24 набори × 450 грн = 64 800 грн) + 3 великі святкові/євангелізаційні заходи для нових гостей із додатковими наборами (~11 гостей) та частуванням (18 000 грн).",
+        problem: "Залишкових цільових коштів гранту на харчування (~39 823 грн) вистачить на 3–4 планові роздачі для постійного кістяка з 24 відвідувачів у I півріччі. У II півріччі євангелізаційні виходи по сусідніх селах і великі свята збільшують чисельність гостей до 30–35 осіб.",
+        solution: "Щомісячні продуктові набори для постійної громади впродовж 6 місяців II півріччя та проведення 3 великих євангелізаційних/святкових заходів із наборами для нових гостей і частуванням.",
+        breakdown: [
+          "Щомісячні продуктові набори для постійної громади (6 місяців II півріччя × 24 набори по 450 грн) = 64 800 грн",
+          "3 великі євангелізаційні/святкові заходи для нових відвідувачів (додаткові набори для ~11 нових гостей по 450 грн + посилене частування ~1 050 грн = 6 000 грн за захід × 3 заходи) = 18 000 грн",
+          "Разом за Напрямом 2 (II півріччя 2027 року): 82 800 грн (~$1 840)"
+        ],
+        image: null,
+        imageNote: "Окремої схеми/ілюстрації для продуктових наборів та заходів у папці «PR - Варівська» немає."
       }
     ];
 
-    const i18n = {
-      uk: {
-        nav_brand: "Громада у Варівську",
-        nav_about: "Історія та життя",
-        nav_projects: "Проєкти 2027",
-        nav_team: "Служителі",
-        nav_visit: "Зустрічі та адреса",
-        nav_support: "Підтримати",
-        hero_badge: "Християнська громада у с. Варівськ · Київщина",
-        hero_title: "Церква, що наближає до Бога",
-        hero_subtitle: "Місце щирого спілкування, молитви, підтримки та теплого чаю під старою яблунею. Євангельський маяк для жителів Варівська, Олізарівки та Кропивні.",
-        hero_cta_primary: "Обрати проєкт для підтримки",
-        hero_cta_secondary: "Недільні зустрічі о 12:00",
-        about_eyebrow: "Історія та життя громади",
-        about_title: "Жива родина віри у сільському Домі молитви",
-        about_p1: "Служіння у Варівську розпочалося з приїздів віруючих із Димерської церкви, які проводили перші зібрання в сільській хаті. Згодом до праці приєдналася київська церква «Відродження» в особі Віктора Адамовича та його дружини Зої Терентіївни. Близько десяти років тому материнська церква «Відродження» придбала будинок на вул. Кібенка, 20, а місцеві віруючі власними силами відремонтували його та облаштували під Дім молитви.",
-        about_p2: "Після відходу у вічність Віктора Адамовича в лютому 2022 року та восьми місяців воєнних випробувань служіння відновилося у грудні 2022 року, після звільнення Київщини, під керівництвом пресвітера Юрія Васильовича. Сьогодні щонеділі на зібрання приходять 22–24 дорослих (а у свята — понад 30) та 11 дітей у недільну школу. У громаді вже 8 хрещених членів і 7 нових віруючих, які готуються до хрещення.",
-        about_p3: "Щомісяця дві неділі команда приїжджає з Києва наживо, а дві неділі громада збирається на спільні онлайн-богослужіння. Для багатьох самотніх жителів села це єдине місце, де можна почути добре слово, обійнятися, разом помолитися й випити теплого чаю під старою яблунею.",
-        about_story_card: "<div><div class='text-xs font-bold uppercase tracking-wider text-amber-800 mb-2'>Свідчення змін</div><p>Михайло із сусіднього с. Кропивня має інвалідність І групи з дитинства, але щиро шукав Бога. Команда громади почала підвозити його на зібрання, допомагала по господарству та передала велосипед для пересування селом. Через півтора року живої підтримки Михайло покаявся і прийняв святе водне хрещення.</p></div>",
-        about_vision_card: "<div><div class='text-xs font-bold uppercase tracking-wider text-slate-500 mb-2'>Життя в будні та наша візія</div><p>Між недільними зустрічами віруючі провідують немічних односельців, привозять ліки, допомагають із дровами та косінням трави, а подвір’я церкви відкрите для сусідів навіть у дрібницях — як ключ від хвіртки, щоб ходити навпростець по воду. Наша мрія — зрости до офіційно зареєстрованої помісної церкви та стати «євангельським маяком» для Варівська, Олізарівки й Кропивні, де немає жодного іншого храму чи дому молитви.</p></div>",
-        gallery_hint: "Натисніть на фото, щоб відкрити у повному розмірі",
-        proj_eyebrow: "Картотека потреб · 2027",
-        proj_title: "Оберіть проєкт, який вам близький",
-        proj_desc: "Усі роботи волонтери виконують безоплатно — кошти потрібні лише на матеріали, обладнання, дрова, транспорт і продуктову допомогу. Гортайте картки за пріоритетом, щоб обрати конкретну потребу (загальний бюджет на 2027 рік: <strong>236 050 грн / ~$5 246</strong>).",
-        filter_all: "Усі проєкти (14)",
-        filter_house: "Дім молитви (12)",
-        filter_ministry: "Виїзди та допомога людям (2)",
-        card_label: "Картка",
-        card_budget_label: "Потрібно на матеріали / витрати",
-        card_cta: "Підтримати цей проєкт",
-        btn_prev: "Попередня",
-        btn_next: "Наступна картка",
-        team_eyebrow: "Команда служіння",
-        team_title: "Служителі громади",
-        t1_name: "Юрій Васильович",
-        t1_role: "Пресвітер, лідер служіння",
-        t2_name: "Сергій Ганицький",
-        t2_role: "Координатор проєктів",
-        t3_name: "Зоя Терентіївна",
-        t3_role: "Служіння гостинності та зв’язок із громадою села",
-        visit_eyebrow: "Запрошуємо на зустріч",
-        visit_title: "Неділя о 12:00 у Варівську",
-        visit_desc: "На вас чекають щире спілкування, спільна молитва, читання Слова Божого та теплий чай після зібрання. Зустрічі відбуваються щонеділі (наживо з командою та у форматі спільних онлайн-богослужінь).",
-        visit_addr_label: "Адреса Дому молитви",
-        visit_addr: "с. Варівськ, вул. Кібенка, 20 (поруч із Варівською школою та Укрпоштою 07233)",
-        visit_shuttle_label: "Потрібен підвіз із с. Олізарівка чи с. Кропивня?",
-        visit_shuttle_contact: "Зоя Терентіївна:",
-        loc_tab_scheme: "Схема вулиць Варівська",
-        loc_tab_video: "3D-наближення з карти",
-        footer_text: "© 2026–2027 Християнська громада у с. Варівськ · «Церква, що наближає до Бога»",
-        modal_badge: "Участь у проєкті",
-        modal_desc: "Щоб підтримати саме цей проєкт коштами чи матеріалами, зв’яжіться безпосередньо з координатором проєктів:",
-        modal_bank_note: "Офіційні банківські реквізити / посилання на Monobank-банку будуть додані найближчим часом після погодження з бухгалтерією."
-      },
-      en: {
-        nav_brand: "Varivsk Church",
-        nav_about: "Our Story",
-        nav_projects: "2027 Projects",
-        nav_team: "Ministers",
-        nav_visit: "Services & Location",
-        nav_support: "Support",
-        hero_badge: "Christian Community in Varivsk · Kyiv Region, Ukraine",
-        hero_title: "A Church Drawing Closer to God",
-        hero_subtitle: "A place of warm fellowship, prayer, care, and hot tea under the old apple tree. A Gospel lighthouse for residents of Varivsk, Olizarivka, and Kropyvnia.",
-        hero_cta_primary: "Choose a Project to Support",
-        hero_cta_secondary: "Sunday Gatherings at 12:00 PM",
-        about_eyebrow: "Our Story & Community Life",
-        about_title: "A Living Family of Faith in a Village Prayer House",
-        about_p1: "Ministry in Varivsk began with believers from the Dymer Church holding early gatherings in a village home. Later, Kyiv's 'Vidrodzhennia' (Revival) Church joined the mission through Viktor Adamovych and his wife Zoia Terentiivna. About ten years ago, the mother church 'Vidrodzhennia' purchased the house at 20 Kibenka St, and local congregation members renovated it by their own hands into a Prayer House.",
-        about_p2: "Following the passing of Viktor Adamovych in February 2022 and eight months of wartime hardship, services resumed in December 2022 after the liberation of Kyiv region under the leadership of presbyter Yurii Vasyliovych. Today, 22–24 adults (over 30 on holidays) and 11 Sunday school children gather every Sunday. The congregation includes 8 baptized members and 7 new believers preparing for baptism.",
-        about_p3: "Each month, our team travels from Kyiv for two in-person Sunday services, while the remaining two Sundays feature live online worship together. For many lonely villagers, this is the only place where they hear a kind word, share a warm embrace, pray together, and enjoy hot tea under the old apple tree.",
-        about_story_card: "<div><div class='text-xs font-bold uppercase tracking-wider text-amber-800 mb-2'>Testimony of Change</div><p>Mykhailo from neighboring Kropyvnia has lived with a severe childhood disability while earnestly seeking God. Our team began bringing him to Sunday services, helping with yard work, and provided a bicycle for getting around his village. After a year and a half of consistent care, Mykhailo repented and was baptized.</p></div>",
-        about_vision_card: "<div><div class='text-xs font-bold uppercase tracking-wider text-slate-500 mb-2'>Weekday Care & Our Vision</div><p>Between Sunday gatherings, believers visit elderly neighbors, bring medicine, help with firewood and mowing, and keep the churchyard open to locals—even making a gate key for a neighbor so she could take a shortcut for water. Our dream is to grow into an officially registered local church and serve as a Gospel lighthouse for Varivsk, Olizarivka, and Kropyvnia, where no other church exists.</p></div>",
-        gallery_hint: "Click any photo to view full size",
-        proj_eyebrow: "Project Card Deck · 2027",
-        proj_title: "Flip Through & Choose a Project",
-        proj_desc: "All labor is provided free of charge by volunteers — donations go solely toward materials, equipment, firewood, fuel, and food aid. Flip through the cards in priority order to support a specific need (total 2027 budget: <strong>236,050 UAH / ~$5,246</strong>).",
-        filter_all: "All Projects (14)",
-        filter_house: "Prayer House (12)",
-        filter_ministry: "Trips & Outreach (2)",
-        card_label: "Card",
-        card_budget_label: "Needed for materials / expenses",
-        card_cta: "Support This Project",
-        btn_prev: "Previous",
-        btn_next: "Next Card",
-        team_eyebrow: "Ministry Team",
-        team_title: "Our Ministers",
-        t1_name: "Yurii Vasyliovych",
-        t1_role: "Presbyter & Ministry Lead",
-        t2_name: "Serhii Hanytskyi",
-        t2_role: "Project Coordinator",
-        t3_name: "Zoia Terentiivna",
-        t3_role: "Community Outreach & Hospitality",
-        visit_eyebrow: "Join Us This Sunday",
-        visit_title: "Sundays at 12:00 PM in Varivsk",
-        visit_desc: "You are warmly invited to sincere fellowship, prayer, Scripture reading, and hot tea together after the service. Gatherings take place every Sunday (in-person with our team and via live online services).",
-        visit_addr_label: "Prayer House Address",
-        visit_addr: "20 Kibenka St, Varivsk, Kyiv Region (near Varivsk School & Ukrposhta 07233)",
-        visit_shuttle_label: "Need a ride from Olizarivka or Kropyvnia?",
-        visit_shuttle_contact: "Zoia Terentiivna:",
-        loc_tab_scheme: "Village Street Map",
-        loc_tab_video: "3D Satellite Zoom",
-        footer_text: "© 2026–2027 Christian Community in Varivsk · A Church Drawing Closer to God",
-        modal_badge: "Project Partnership",
-        modal_desc: "To support this specific project with funds or materials, please contact our Project Coordinator directly:",
-        modal_bank_note: "Official church bank details / Monobank link will be added soon once confirmed by our accounting office."
-      }
-    };
+    let currentFilter = "all";
+    let filteredList = [...projects];
+    let currentIndex = 0;
+    let detailsExpanded = false;
 
-    function getFilteredProjects() {
-      if (currentFilter === 'all') return projectsData;
-      return projectsData.filter(p => p.category === currentFilter);
+    const activeCardEl = document.getElementById("activeCard");
+    const deckCounterEl = document.getElementById("deckCounter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const summaryTableBody = document.getElementById("summaryTableBody");
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closeLightbox = document.getElementById("closeLightbox");
+
+    function formatUah(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " грн";
     }
 
-    function setProjectFilter(filter) {
+    function applyFilter(filter) {
       currentFilter = filter;
-      currentCardIndex = 0;
-      ['all', 'house', 'ministry'].forEach(f => {
-        const btn = document.getElementById('filter' + f.charAt(0).toUpperCase() + f.slice(1));
-        if (f === filter) {
-          btn.className = "px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-sm transition cursor-pointer";
-        } else {
-          btn.className = "px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-300 hover:bg-stone-50 transition cursor-pointer";
-        }
+      filteredList = filter === "all" ? [...projects] : projects.filter(p => p.group === filter);
+      currentIndex = 0;
+      detailsExpanded = false;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
       });
-      renderCard(true);
+      renderCard();
     }
 
-    function renderCard(animate = false) {
-      const list = getFilteredProjects();
-      if (currentCardIndex >= list.length) currentCardIndex = 0;
-      if (currentCardIndex < 0) currentCardIndex = list.length - 1;
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
 
-      const item = list[currentCardIndex];
-      const langData = item[currentLang];
+    closeLightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    });
 
-      const container = document.getElementById('projectCardContainer');
-      if (animate) {
-        container.classList.remove('card-flip-anim');
-        void container.offsetWidth;
-        container.classList.add('card-flip-anim');
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
       }
+    });
 
-      const badge = document.getElementById('cardCategoryBadge');
-      badge.textContent = langData.badge;
-      badge.className = item.category === 'house'
-        ? "px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold"
-        : "px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-semibold";
+    function renderCard() {
+      const item = filteredList[currentIndex];
+      if (!item) return;
 
-      document.getElementById('cardCounter').textContent = `${currentCardIndex + 1} / ${list.length}`;
-      document.getElementById('cardTitle').textContent = langData.title;
-      document.getElementById('cardDesc').textContent = langData.desc;
-      document.getElementById('cardUah').textContent = item.uah;
-      document.getElementById('cardUsd').textContent = item.usd;
+      const badgeClass = item.group === "building" ? "building" : "ops";
 
-      const dots = document.getElementById('cardDots');
-      dots.innerHTML = list.map((_, idx) => `
-        <button onclick="goToCard(${idx})" aria-label="Card ${idx + 1}" class="h-2.5 rounded-full transition-all cursor-pointer ${idx === currentCardIndex ? 'w-7 bg-amber-600' : 'w-2.5 bg-stone-300 hover:bg-stone-400'}"></button>
-      `).join('');
-    }
+      const visualHtml = item.image
+        ? `
+          <div class="visual-panel">
+            <div class="visual-label">
+              <span>${item.image.caption}</span>
+              <a href="${item.image.fallbackUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--accent);">Відкрити на Google Диску</a>
+            </div>
+            <img class="visual-img" src="${item.image.src}" alt="${item.title}" onclick="openLightbox('${item.image.src}', '${item.image.caption.replace(/'/g, "\'")}')" />
+          </div>
+        `
+        : `<div class="no-visual-note">${item.imageNote || "Ілюстрація до цього пункту в папці «PR - Варівська» не додана."}</div>`;
 
-    function nextCard() {
-      currentCardIndex++;
-      renderCard(true);
-    }
+      const breakdownHtml = item.breakdown
+        .map(line => `<li>${line}</li>`)
+        .join("");
 
-    function prevCard() {
-      currentCardIndex--;
-      renderCard(true);
-    }
+      activeCardEl.innerHTML = `
+        <div class="card-top">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="pill ${badgeClass}">${item.groupLabel}</span>
+            <span class="pill">${item.code}</span>
+          </div>
+          <div class="amount-box">
+            <div class="amount-uah">${formatUah(item.uah)}</div>
+            <div class="amount-usd">~${item.usd}</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${item.title}</h3>
+          <p class="card-summary">${item.shortSummary}</p>
 
-    function goToCard(idx) {
-      currentCardIndex = idx;
-      renderCard(true);
-    }
+          ${visualHtml}
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'uk' ? 'en' : 'uk';
-      document.documentElement.lang = currentLang;
-      document.getElementById('langToggle').textContent = currentLang === 'uk' ? 'EN' : 'UA';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[currentLang][key]) el.innerHTML = i18n[currentLang][key];
+          <div class="card-actions">
+            <button class="btn btn-primary" id="toggleDetailsBtn">
+              ${detailsExpanded ? "Згорнути повний розрахунок" : "Повний опис і розрахунок з кошторису"}
+            </button>
+          </div>
+
+          <div class="details-box ${detailsExpanded ? "open" : ""}" id="detailsBox">
+            <div class="details-section">
+              <h4>Контекст / Проблема</h4>
+              <p>${item.problem}</p>
+            </div>
+            <div class="details-section">
+              <h4>Рішення / Потреба</h4>
+              <p>${item.solution}</p>
+            </div>
+            <div class="details-section">
+              <h4>Розбивка та сума</h4>
+              <ul>${breakdownHtml}</ul>
+              <p style="margin-top:6px;"><strong>Разом (${item.code}): ${formatUah(item.uah)} (~${item.usd})</strong></p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      deckCounterEl.textContent = `Картка ${currentIndex + 1} з ${filteredList.length}`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === filteredList.length - 1;
+
+      document.getElementById("toggleDetailsBtn").addEventListener("click", () => {
+        detailsExpanded = !detailsExpanded;
+        renderCard();
       });
-      renderCard(false);
     }
 
-    function openCurrentProjectModal() {
-      const list = getFilteredProjects();
-      const item = list[currentCardIndex];
-      const modal = document.getElementById('supportModal');
-      document.getElementById('modalTitle').textContent = item[currentLang].title;
-      document.getElementById('modalBudgetLine').textContent = `${item.uah} ${item.usd}`;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    function renderSummaryTable() {
+      const rows = [
+        ...projects.map((p, idx) => `
+          <tr class="clickable-row" data-project-index="${idx}">
+            <td>${p.id}</td>
+            <td><strong>${p.title}</strong></td>
+            <td>${formatUah(p.uah)}</td>
+            <td>${p.usd}</td>
+          </tr>
+        `),
+        `<tr class="subtotal-row"><td colspan="2">Підсумок: Будівельні та господарські проєкти (12 позицій, матеріали та паливо для опалення)</td><td>119 650 грн</td><td>$2 659</td></tr>`,
+        `<tr class="subtotal-row"><td colspan="2">Підсумок: Паливо та транспорт (II півріччя)</td><td>33 600 грн</td><td>$747</td></tr>`,
+        `<tr class="subtotal-row"><td colspan="2">Підсумок: Продовольчі набори та заходи (II півріччя)</td><td>82 800 грн</td><td>$1 840</td></tr>`,
+        `<tr class="grandtotal-row"><td colspan="2">ВСЬОГО: ЗАГАЛЬНИЙ БЮДЖЕТ ЗАПИТУ НА 2027 РІК</td><td>236 050 грн</td><td>$5 246</td></tr>`
+      ];
+
+      summaryTableBody.innerHTML = rows.join("");
+
+      summaryTableBody.querySelectorAll("tr.clickable-row").forEach(tr => {
+        tr.addEventListener("click", () => {
+          const globalIdx = Number(tr.dataset.projectIndex);
+          const targetProject = projects[globalIdx];
+          applyFilter("all");
+          currentIndex = filteredList.findIndex(p => p.id === targetProject.id);
+          detailsExpanded = true;
+          renderCard();
+          activeCardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
     }
 
-    function closeSupportModal() {
-      const modal = document.getElementById('supportModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function switchLocationView(view) {
-      const schemeDiv = document.getElementById('viewMapScheme');
-      const videoDiv = document.getElementById('viewMapVideo');
-      const tabScheme = document.getElementById('tabMapScheme');
-      const tabVideo = document.getElementById('tabMapVideo');
-
-      if (view === 'scheme') {
-        schemeDiv.classList.remove('hidden');
-        videoDiv.classList.add('hidden');
-        tabScheme.className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-slate-950 transition cursor-pointer";
-        tabVideo.className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition cursor-pointer";
-      } else {
-        schemeDiv.classList.add('hidden');
-        videoDiv.classList.remove('hidden');
-        tabVideo.className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-slate-950 transition cursor-pointer";
-        tabScheme.className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition cursor-pointer";
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        detailsExpanded = false;
+        renderCard();
       }
-    }
+    });
 
-    function openLightbox(src) {
-      const lb = document.getElementById('lightboxModal');
-      document.getElementById('lightboxImg').src = src;
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < filteredList.length - 1) {
+        currentIndex++;
+        detailsExpanded = false;
+        renderCard();
+      }
+    });
 
-    function closeLightbox() {
-      const lb = document.getElementById('lightboxModal');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
-    }
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    renderCard(false);
+    renderSummaryTable();
+    renderCard();
   </script>
 </body>
 </html>
