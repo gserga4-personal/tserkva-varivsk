@@ -512,6 +512,51 @@ const PROJECTS_DATA = [
     }
   },
   {
+    id: "15-fence",
+    slug: "projects/15-fence.html",
+    category: "house",
+    status: "desired",
+    uah: "23 500 грн",
+    usd: "~$522",
+    cropImg: "media/crops/15-fence-crop.jpg",
+    schemeImg: "media/schemes/15-fence-scheme.jpg",
+    updatedAt: "Грудень 2026",
+    uk: {
+      categoryLabel: "Дім молитви · Територія",
+      title: "Додатковий 3D-паркан між ділянками (30 м)",
+      shortDesc: "30 м зварної огорожі RAL 6005 в одному стилі з наявним зеленим парканом: 12 секцій на 13 металевих стовпах.",
+      problem: "Для розмежування та облаштування межі між ділянками потрібно добудувати 30 м огорожі в одному стилі з наявним зеленим секційним 3D-парканом (RAL 6005).",
+      solution: "Змонтувати 30 м.п. зварної 3D-огорожі (12 секцій 1,5 × 2,5 м, RAL 6005, пруток 4×4 мм) на 13 металевих профільних стовпах 60×40 мм (2,0 м, RAL 6005 із заглушками) за допомогою 39 кріплень (скоба + болт М6, по 3 шт. на стовп) із бетонуванням основ.",
+      budgetItems: [
+        { name: "Секція зварна 3D-панель Стандарт (1,5 × 2,5 м, пруток 4×4 мм, RAL 6005) — 12 шт. × 1 313 грн", cost: "15 756 грн" },
+        { name: "Стовп профільний 60×40 мм (2,0 м, оцинкований, RAL 6005, із заглушкою) — 13 шт. × 393 грн", cost: "5 109 грн" },
+        { name: "Кріплення Стандарт (скоба + болт М6, RAL 6005; по 3 шт. на стовп) — 39 шт. × 20 грн", cost: "780 грн" },
+        { name: "Матеріали для бетонування основ (цемент 25 кг × 7 мішків, пісок, щебінь)", cost: "1 855 грн" }
+      ],
+      results: [
+        "Чітко окреслена межа між ділянками в одному стилі з наявною огорожею.",
+        "Охайніший вигляд території Дому молитви."
+      ]
+    },
+    en: {
+      categoryLabel: "Prayer House · Grounds",
+      title: "Additional 3D fence between the plots (30 m)",
+      shortDesc: "30 m of welded RAL 6005 fencing matching the existing green fence: 12 sections on 13 metal posts.",
+      problem: "To mark and arrange the boundary between the plots, 30 m of fencing is needed in the same style as the existing green sectional 3D fence (RAL 6005).",
+      solution: "Install 30 linear meters of welded 3D fencing (12 sections of 1.5 × 2.5 m, RAL 6005, 4×4 mm wire) on 13 metal profile posts of 60×40 mm (2.0 m, RAL 6005, with caps), using 39 fasteners (bracket + M6 bolt, 3 per post) and concrete footings.",
+      budgetItems: [
+        { name: "Welded 3D panel, Standard (1.5 × 2.5 m, 4×4 mm wire, RAL 6005) — 12 pcs × 1,313 UAH", cost: "15,756 UAH" },
+        { name: "Profile post 60×40 mm (2.0 m, galvanized, RAL 6005, with cap) — 13 pcs × 393 UAH", cost: "5,109 UAH" },
+        { name: "Fasteners, Standard (bracket + M6 bolt, RAL 6005; 3 per post) — 39 pcs × 20 UAH", cost: "780 UAH" },
+        { name: "Concrete footing materials (cement 25 kg × 7 bags, sand, gravel)", cost: "1,855 UAH" }
+      ],
+      results: [
+        "A clearly marked boundary between the plots, in the same style as the existing fence.",
+        "A neater look for the Prayer House grounds."
+      ]
+    }
+  },
+  {
     id: "13-fuel-transport",
     slug: "projects/13-fuel-transport.html",
     category: "ministry",

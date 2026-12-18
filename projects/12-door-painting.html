@@ -118,7 +118,6 @@
       const t = i18n[currentLang];
       const d = project[currentLang];
       const st = STATUS_META[project.status];
-      const num = project.id.split('-')[0];
       const schemeSrc = "../" + project.schemeImg;
 
       document.title = `${d.title} · Громада у с. Варівськ`;
@@ -131,7 +130,7 @@
               <span class="inline-block w-1.5 h-1.5 rounded-full mr-1 ${st.dotClass}"></span>${st[currentLang]}
             </span>
             <span class="px-3 py-1 rounded-full bg-stone-200/80 text-slate-700">
-              #${num} · ${d.categoryLabel}
+              ${d.categoryLabel}
             </span>
             <span class="text-slate-400 font-normal ml-auto">
               ${t.updated_label} ${project.updatedAt}
